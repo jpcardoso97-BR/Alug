@@ -57,8 +57,8 @@ public class BrinquedoDAO implements IBrinquedoDAO{
     @Override
     public Boolean atualizar(Brinquedo brinquedo) {
         ContentValues cv = new ContentValues();
-        cv.put("nomeBrinquedo", brinquedo.getNomeBrinquedo());
-        cv.put("precoBrinquedo", brinquedo.getPrecoBrinquedo());
+        cv.put("nome", brinquedo.getNomeBrinquedo());
+        cv.put("preco", brinquedo.getPrecoBrinquedo());
 
         try {
             String [] args = {brinquedo.getId().toString()};
