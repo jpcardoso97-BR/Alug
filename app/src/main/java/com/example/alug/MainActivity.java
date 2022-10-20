@@ -6,10 +6,7 @@ import android.view.View;
 import android.view.Menu;
 
 import com.example.alug.brinquedos.AdicionarBrinquedosActivity;
-import com.example.alug.chamado.AdicionarChamadoActivity;
-import com.example.alug.databinding.ActivityMainBinding;
 import com.example.alug.helper.DbHelper;
-import com.google.android.material.floatingactionbutton.FloatingActionButton;
 import com.google.android.material.navigation.NavigationView;
 
 import androidx.navigation.NavController;
@@ -18,6 +15,7 @@ import androidx.navigation.ui.AppBarConfiguration;
 import androidx.navigation.ui.NavigationUI;
 import androidx.drawerlayout.widget.DrawerLayout;
 import androidx.appcompat.app.AppCompatActivity;
+import com.example.alug.databinding.ActivityMainBinding;
 
 public class MainActivity extends AppCompatActivity {
 
@@ -47,7 +45,7 @@ public class MainActivity extends AppCompatActivity {
         // Passing each menu ID as a set of Ids because each
         // menu should be considered as top level destinations.
         mAppBarConfiguration = new AppBarConfiguration.Builder(
-                R.id.nav_home, R.id.nav_gallery, R.id.nav_slideshow)
+                R.id.nav_home, R.id.nav_brinquedos, R.id.nav_slideshow)
                 .setOpenableLayout(drawer)
                 .build();
         NavController navController = Navigation.findNavController(this, R.id.nav_host_fragment_content_main);

@@ -1,4 +1,4 @@
-package com.example.alug.ui.gallery;
+package com.example.alug.ui.brinquedo;
 
 import android.content.DialogInterface;
 import android.content.Intent;
@@ -8,22 +8,18 @@ import android.view.View;
 import android.view.ViewGroup;
 import android.widget.AdapterView;
 import android.widget.LinearLayout;
-import android.widget.TextView;
 import android.widget.Toast;
 
 import androidx.annotation.NonNull;
 import androidx.appcompat.app.AlertDialog;
-import androidx.constraintlayout.widget.ConstraintLayout;
 import androidx.fragment.app.Fragment;
-import androidx.lifecycle.ViewModelProvider;
 import androidx.recyclerview.widget.DividerItemDecoration;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.example.alug.adapter.BrinquedoAdapter;
 import com.example.alug.brinquedos.AdicionarBrinquedosActivity;
-import com.example.alug.databinding.FragmentGalleryBinding;
-import com.example.alug.helper.DbHelper;
+import com.example.alug.databinding.FragmentRecyclerBrinquedoBinding;
 import com.example.alug.helperBrinquedo.BrinquedoDAO;
 import com.example.alug.helperBrinquedo.RecyclerItemClickListener;
 import com.example.alug.model.Brinquedo;
@@ -31,9 +27,9 @@ import com.example.alug.model.Brinquedo;
 import java.util.ArrayList;
 import java.util.List;
 
-public class GalleryFragment extends Fragment {
+public class BrinquedoFragment extends Fragment {
 
-    private FragmentGalleryBinding binding;
+    private FragmentRecyclerBrinquedoBinding binding;
     private List<Brinquedo> listaBrinquedo = new ArrayList<>();
     private BrinquedoAdapter brinquedoAdapter;
     private Brinquedo brinquedoSelecionado;
@@ -41,7 +37,7 @@ public class GalleryFragment extends Fragment {
     public View onCreateView(@NonNull LayoutInflater inflater,
                              ViewGroup container, Bundle savedInstanceState) {
 
-        binding = FragmentGalleryBinding.inflate(inflater, container, false);
+        binding = FragmentRecyclerBrinquedoBinding.inflate(inflater, container, false);
         View root = binding.getRoot();
 
         //Adicionar evento de click
