@@ -3,13 +3,13 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:id="@+id/mobile_navigation"
-    app:startDestination="@+id/nav_home">
+    app:startDestination="@+id/nav_chamados">
 
     <fragment
-        android:id="@+id/nav_home"
-        android:name="com.example.alug.ui.home.HomeFragment"
-        android:label="@string/menu_home"
-        tools:layout="@layout/fragment_home" />
+        android:id="@+id/nav_chamados"
+        android:name="com.example.alug.ui.chamado.ChamadoFragment"
+        android:label="@string/menu_chamados"
+        tools:layout="@layout/fragment_lista_chamado_recycler" />
 
     <fragment
         android:id="@+id/nav_brinquedos"
@@ -17,8 +17,8 @@
         android:label="@string/menu_brinquedos" />
 
     <fragment
-        android:id="@+id/nav_slideshow"
-        android:name="com.example.alug.ui.slideshow.SlideshowFragment"
-        android:label="@string/menu_slideshow"
-        tools:layout="@layout/fragment_slideshow" />
+        android:id="@+id/nav_adicionar_brinquedo"
+        android:name="com.example.alug.ui.addBrinquedo.AdicionarBrinquedoFragment"
+        android:label="@string/menu_adicionar_brinquedo"
+        tools:layout="@layout/fragment_adicionar_brinquedo" />
 </navigation>

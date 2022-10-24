@@ -5,7 +5,7 @@ import android.os.Bundle;
 import android.view.View;
 import android.view.Menu;
 
-import com.example.alug.brinquedos.AdicionarBrinquedosActivity;
+import com.example.alug.chamado.AdicionarChamadoActivity;
 import com.example.alug.helper.DbHelper;
 import com.google.android.material.navigation.NavigationView;
 
@@ -36,7 +36,7 @@ public class MainActivity extends AppCompatActivity {
         binding.appBarMain.fab.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
-                Intent intent = new Intent(MainActivity.this, AdicionarBrinquedosActivity.class);
+                Intent intent = new Intent(MainActivity.this, AdicionarChamadoActivity.class);
                 startActivity(intent);
             }
         });
@@ -45,7 +45,7 @@ public class MainActivity extends AppCompatActivity {
         // Passing each menu ID as a set of Ids because each
         // menu should be considered as top level destinations.
         mAppBarConfiguration = new AppBarConfiguration.Builder(
-                R.id.nav_home, R.id.nav_brinquedos, R.id.nav_slideshow)
+                R.id.nav_chamados, R.id.nav_brinquedos, R.id.nav_adicionar_brinquedo)
                 .setOpenableLayout(drawer)
                 .build();
         NavController navController = Navigation.findNavController(this, R.id.nav_host_fragment_content_main);

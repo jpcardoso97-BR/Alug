@@ -7,9 +7,9 @@
     <string name="nav_header_desc">Navigation header</string>
     <string name="action_settings">Configurações</string>
 
-    <string name="menu_home">Home</string>
+    <string name="menu_chamados">Lista de Chamados</string>
     <string name="menu_brinquedos">Lista de Brinquedos</string>
-    <string name="menu_slideshow">Slideshow</string>
+    <string name="menu_adicionar_brinquedo">Adicionar Brinquedo</string>
     <string name="title_activity_adicionar_chamado">AdicionarChamadoActivity</string>
     <!-- Strings used for fragments for navigation -->
     <string name="first_fragment_label">First Fragment</string>

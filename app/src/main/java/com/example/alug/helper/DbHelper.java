@@ -23,7 +23,8 @@ public class DbHelper extends SQLiteOpenHelper {
     @Override
     public void onCreate(SQLiteDatabase db) {
         String slqBrinquedos = "CREATE TABLE IF NOT EXISTS " + TABELA_BRINQUEDOS + " (id INTEGER PRIMARY KEY AUTOINCREMENT, nome TEXT NOT NULL, preco TEXT NOT NULL); ";
-        String sqlChamados =  "CREATE TABLE IF NOT EXISTS " + TABELA_CHAMADOS + " (id INTEGER PRIMARY KEY AUTOINCREMENT, nome TEXT NOT NULL, contato TEXT NOT NULL, endereco TEXT NOT NULL); ";
+
+        String sqlChamados =  "CREATE TABLE IF NOT EXISTS " + TABELA_CHAMADOS + " (id INTEGER PRIMARY KEY AUTOINCREMENT, nome TEXT NOT NULL, contato TEXT NOT NULL, endereco TEXT NOT NULL, idbrinquedo TEXT NOT NULL, FOREIGN KEY (idbrinquedo) REFERENCES brinquedos(id)); ";
 
         try{
             db.execSQL(slqBrinquedos);
