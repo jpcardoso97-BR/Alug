@@ -26,4 +26,27 @@
             app:destination="@id/FirstFragment" />
     </fragment>
 
+    <fragment
+        android:id="@+id/BrinquedoFragment"
+        android:name="com.example.alug.ui.brinquedo.BrinquedoFragment"
+        android:label="Brinquedo Fragment"
+        app:defaultNavHost="true"
+        tools:layout="@layout/fragment_recycler_brinquedo" >
+
+        <action
+            android:id="@+id/action_BrinquedoFragment_to_AdicionarBrinquedoFragment"
+            app:destination="@id/AdicionarBrinquedoFragment" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/AdicionarBrinquedoFragment"
+        android:name="com.example.alug.ui.addBrinquedo.AdicionarBrinquedoFragment"
+        android:label="Adicionar Brinquedo Fragment"
+        app:defaultNavHost="true"
+        tools:layout="@layout/fragment_adicionar_brinquedo" >
+
+        <action
+            android:id="@+id/action_AdicionarBrinquedoFragment_to_BrinquedoFragment"
+            app:destination="@id/BrinquedoFragment" />
+    </fragment>
 </navigation>

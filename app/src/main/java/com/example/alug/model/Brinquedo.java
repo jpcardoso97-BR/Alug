@@ -6,7 +6,6 @@ public class Brinquedo implements Serializable {
     private Long id;
     private String nomeBrinquedo;
     private String precoBrinquedo;
-    private String qtdBrinquedo;
 
     public Long getId() {
         return id;
@@ -32,11 +31,4 @@ public class Brinquedo implements Serializable {
         this.precoBrinquedo = precoBrinquedo;
     }
 
-    public String getQtdBrinquedo() {
-        return qtdBrinquedo;
-    }
-
-    public void setQtdBrinquedo(String qtdBrinquedo) {
-        this.qtdBrinquedo = qtdBrinquedo;
-    }
 }

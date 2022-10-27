@@ -13,17 +13,19 @@ import android.widget.Toast;
 import androidx.annotation.NonNull;
 import androidx.appcompat.app.AlertDialog;
 import androidx.fragment.app.Fragment;
+import androidx.navigation.Navigation;
 import androidx.recyclerview.widget.DividerItemDecoration;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
+import com.example.alug.R;
 import com.example.alug.adapter.BrinquedoAdapter;
 import com.example.alug.brinquedos.AdicionarBrinquedosActivity;
-
 import com.example.alug.databinding.FragmentRecyclerBrinquedoBinding;
 import com.example.alug.helperBrinquedo.BrinquedoDAO;
 import com.example.alug.helperBrinquedo.RecyclerItemClickListener;
 import com.example.alug.model.Brinquedo;
+import com.example.alug.ui.addBrinquedo.AdicionarBrinquedoFragment;
 
 import java.util.ArrayList;
 import java.util.List;

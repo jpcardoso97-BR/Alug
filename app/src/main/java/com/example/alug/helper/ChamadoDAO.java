@@ -29,6 +29,11 @@ public class ChamadoDAO implements IChamadoDAO{
         cv.put("nome", chamado.getNomeCliente());
         cv.put("endereco", chamado.getEndereco());
         cv.put("telefone", chamado.getTelefone());
+        cv.put("data", chamado.getData());
+        cv.put("horaInicio", chamado.getHoraInicio());
+        cv.put("horaFim", chamado.getHoraFim());
+        cv.put("dataVencimento", chamado.getDataVencimento());
+        cv.put("qtdBrinquedo", chamado.getQtdBrinquedo());
 
         try {
             escreve.insert(DbHelper.TABELA_CHAMADOS, null, cv);
@@ -61,6 +66,11 @@ public class ChamadoDAO implements IChamadoDAO{
         cv.put("nome", chamado.getNomeCliente());
         cv.put("endereco", chamado.getEndereco());
         cv.put("telefone", chamado.getTelefone());
+        cv.put("data", chamado.getData());
+        cv.put("horaInicio", chamado.getHoraInicio());
+        cv.put("horaFim", chamado.getHoraFim());
+        cv.put("dataVencimento", chamado.getDataVencimento());
+        cv.put("qtdBrinquedo", chamado.getQtdBrinquedo());
 
         try {
             String [] args = {chamado.getId().toString()};
@@ -88,11 +98,21 @@ public class ChamadoDAO implements IChamadoDAO{
             @SuppressLint("Range") String nomeCliente = c.getString(c.getColumnIndex("nomeCliente"));
             @SuppressLint("Range") String endereco = c.getString(c.getColumnIndex("enderecoCliente"));
             @SuppressLint("Range") String telefone = c.getString(c.getColumnIndex("telefoneCliente"));
+            @SuppressLint("Range") String data = c.getString(c.getColumnIndex("data"));
+            @SuppressLint("Range") String horaInicio = c.getString(c.getColumnIndex("horaInicio"));
+            @SuppressLint("Range") String horaFim = c.getString(c.getColumnIndex("horaFim"));
+            @SuppressLint("Range") String dataVencimento = c.getString(c.getColumnIndex("dataVencimento"));
+            @SuppressLint("Range") String qtdBrinquedo = c.getString(c.getColumnIndex("qtdBrinquedo"));
 
             chamado.setId(id);
             chamado.setNomeCliente(nomeCliente);
             chamado.setEndereco(endereco);
             chamado.setTelefone(telefone);
+            chamado.setData(data);
+            chamado.setHoraInicio(horaInicio);
+            chamado.setHoraFim(horaFim);
+            chamado.setDataVencimento(dataVencimento);
+            chamado.setQtdBrinquedo(qtdBrinquedo);
 
             chamados.add(chamado);
         }

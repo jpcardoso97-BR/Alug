@@ -36,7 +36,7 @@
         android:layout_marginStart="24dp"
         android:ems="10"
         android:hint="R$"
-        android:inputType="textPersonName"
+        android:inputType="number"
         android:minHeight="48dp"
         app:layout_constraintBottom_toBottomOf="@+id/textView4"
         app:layout_constraintStart_toEndOf="@+id/textView4"

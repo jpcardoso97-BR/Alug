@@ -7,6 +7,7 @@ import android.view.ViewGroup;
 import android.widget.LinearLayout;
 
 import androidx.annotation.NonNull;
+import androidx.constraintlayout.widget.ConstraintLayout;
 import androidx.fragment.app.Fragment;
 import androidx.navigation.fragment.NavHostFragment;
 import androidx.recyclerview.widget.DividerItemDecoration;
@@ -15,6 +16,7 @@ import androidx.recyclerview.widget.RecyclerView;
 
 import com.example.alug.R;
 import com.example.alug.adapter.ListaBrinquedoChamadoAdapter;
+
 
 import com.example.alug.databinding.FragmentSecondBinding;
 import com.example.alug.helperBrinquedo.BrinquedoDAO;
@@ -33,6 +35,7 @@ public class SecondFragment extends Fragment {
     public View onCreateView(LayoutInflater inflater, ViewGroup container, Bundle savedInstanceState) {
 
       binding = FragmentSecondBinding.inflate(inflater, container, false);
+
 
       return binding.getRoot();
     }

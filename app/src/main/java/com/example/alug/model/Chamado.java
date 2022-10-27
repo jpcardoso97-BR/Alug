@@ -7,6 +7,11 @@ public class Chamado implements Serializable {
     private String nomeCliente;
     private String endereco;
     private String telefone;
+    private String data;
+    private String horaInicio;
+    private String horaFim;
+    private String dataVencimento;
+    private String qtdBrinquedo;
 
     public Long getId() {
         return id;
@@ -38,5 +43,45 @@ public class Chamado implements Serializable {
 
     public void setTelefone(String telefone) {
         this.telefone = telefone;
+    }
+
+    public String getData() {
+        return data;
+    }
+
+    public void setData(String data) {
+        this.data = data;
+    }
+
+    public String getHoraInicio() {
+        return horaInicio;
+    }
+
+    public void setHoraInicio(String horaInicio) {
+        this.horaInicio = horaInicio;
+    }
+
+    public String getHoraFim() {
+        return horaFim;
+    }
+
+    public void setHoraFim(String horaFim) {
+        this.horaFim = horaFim;
+    }
+
+    public String getDataVencimento() {
+        return dataVencimento;
+    }
+
+    public void setDataVencimento(String dataVencimento) {
+        this.dataVencimento = dataVencimento;
+    }
+
+    public String getQtdBrinquedo() {
+        return qtdBrinquedo;
+    }
+
+    public void setQtdBrinquedo(String qtdBrinquedo) {
+        this.qtdBrinquedo = qtdBrinquedo;
     }
 }

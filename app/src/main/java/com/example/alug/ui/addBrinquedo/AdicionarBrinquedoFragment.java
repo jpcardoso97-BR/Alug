@@ -8,8 +8,11 @@ import android.widget.Toast;
 
 import androidx.annotation.NonNull;
 import androidx.fragment.app.Fragment;
+import androidx.navigation.Navigation;
+import androidx.navigation.fragment.NavHostFragment;
 
 
+import com.example.alug.R;
 import com.example.alug.databinding.FragmentAdicionarBrinquedoBinding;
 import com.example.alug.helperBrinquedo.BrinquedoDAO;
 import com.example.alug.model.Brinquedo;
@@ -19,6 +22,7 @@ public class AdicionarBrinquedoFragment extends Fragment {
     private FragmentAdicionarBrinquedoBinding binding;
     private Brinquedo brinquedoAtual;
 
+
     public View onCreateView(@NonNull LayoutInflater inflater,
                              ViewGroup container, Bundle savedInstanceState) {
 
@@ -27,6 +31,7 @@ public class AdicionarBrinquedoFragment extends Fragment {
 
         //Recuperar brinquedo para edição
         brinquedoAtual = (Brinquedo) getActivity().getIntent().getSerializableExtra("brinquedoSelecionado");
+
 
         //Config caixa de texto
         if (brinquedoAtual != null){
@@ -53,7 +58,6 @@ public class AdicionarBrinquedoFragment extends Fragment {
 
                         //Atualizar no banco
                         if (brinquedoDAO.atualizar(brinquedo)){
-                            onDestroyView();
                             Toast.makeText(getContext(),"Sucesso ao atualizar brinquedo", Toast.LENGTH_SHORT).show();
                         }else{
                             Toast.makeText(getContext(),"Erro ao atualizar brinquedo", Toast.LENGTH_SHORT).show();
@@ -69,6 +73,7 @@ public class AdicionarBrinquedoFragment extends Fragment {
                         if (brinquedoDAO.salvar(brinquedo)){
                             binding.textInputNome.setText("");
                             binding.editTextValor2.setText("");
+
                             Toast.makeText(getContext(),"Sucesso ao salvar brinquedo", Toast.LENGTH_SHORT).show();
                         }else{
                             Toast.makeText(getContext(),"Erro ao salvar brinquedo", Toast.LENGTH_SHORT).show();
@@ -79,7 +84,6 @@ public class AdicionarBrinquedoFragment extends Fragment {
                 }
             }
         });
-
 
 
         return root;

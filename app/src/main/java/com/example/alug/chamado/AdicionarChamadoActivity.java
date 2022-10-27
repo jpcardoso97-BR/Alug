@@ -1,11 +1,16 @@
 package com.example.alug.chamado;
 
+import android.content.Intent;
 import android.os.Bundle;
 
 import com.example.alug.R;
 import com.google.android.material.snackbar.Snackbar;
+
+import androidx.activity.result.contract.ActivityResultContracts;
 import androidx.appcompat.app.AppCompatActivity;
 import android.view.View;
+
+import androidx.fragment.app.FragmentTransaction;
 import androidx.navigation.NavController;
 import androidx.navigation.Navigation;
 import androidx.navigation.ui.AppBarConfiguration;
@@ -28,8 +33,9 @@ public class AdicionarChamadoActivity extends AppCompatActivity {
         recyclerView = findViewById(R.id.recyclerViewBrinquedo);
 
 
-     binding = ActivityAdicionarChamadoBinding.inflate(getLayoutInflater());
-     setContentView(binding.getRoot());
+        binding = ActivityAdicionarChamadoBinding.inflate(getLayoutInflater());
+        setContentView(binding.getRoot());
+
 
         setSupportActionBar(binding.toolbar);
 
@@ -40,8 +46,7 @@ public class AdicionarChamadoActivity extends AppCompatActivity {
         binding.fab.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
-                Snackbar.make(view, "Replace with your own action", Snackbar.LENGTH_LONG)
-                        .setAction("Action", null).show();
+
             }
         });
     }
