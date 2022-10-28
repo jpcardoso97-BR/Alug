@@ -11,13 +11,14 @@ import androidx.fragment.app.Fragment;
 
 public class ChamadoFragment extends Fragment {
 
-    /*private ContentMainBinding binding;
+    private ContentMainBinding binding;
 
     public View onCreateView(@NonNull LayoutInflater inflater,
                              ViewGroup container, Bundle savedInstanceState) {
 
         binding = ContentMainBinding.inflate(inflater, container, false);
         View root = binding.getRoot();
+
 
         return root;
     }
@@ -27,5 +28,5 @@ public class ChamadoFragment extends Fragment {
     public void onDestroyView() {
         super.onDestroyView();
         binding = null;
-    }*/
+    }
 }

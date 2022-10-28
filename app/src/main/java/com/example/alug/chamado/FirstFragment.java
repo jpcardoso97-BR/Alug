@@ -49,7 +49,6 @@ private FragmentFirstBinding binding;
         });
 
 
-
       return binding.getRoot();
     }
 

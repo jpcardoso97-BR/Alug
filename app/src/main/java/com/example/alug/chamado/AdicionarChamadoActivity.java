@@ -23,15 +23,10 @@ public class AdicionarChamadoActivity extends AppCompatActivity {
 
     private AppBarConfiguration appBarConfiguration;
     private ActivityAdicionarChamadoBinding binding;
-    private RecyclerView recyclerView;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-
-        //Config Recycler
-        recyclerView = findViewById(R.id.recyclerViewBrinquedo);
-
 
         binding = ActivityAdicionarChamadoBinding.inflate(getLayoutInflater());
         setContentView(binding.getRoot());

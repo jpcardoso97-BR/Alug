@@ -49,4 +49,5 @@
             android:id="@+id/action_AdicionarBrinquedoFragment_to_BrinquedoFragment"
             app:destination="@id/BrinquedoFragment" />
     </fragment>
+
 </navigation>
