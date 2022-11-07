@@ -13,6 +13,7 @@ import androidx.recyclerview.widget.RecyclerView;
 import com.example.alug.R;
 import com.example.alug.model.Brinquedo;
 
+import java.text.DecimalFormat;
 import java.util.List;
 
 public class ListaBrinquedoChamadoAdapter extends RecyclerView.Adapter<ListaBrinquedoChamadoAdapter.MyViewHolder> {
@@ -43,9 +44,12 @@ public class ListaBrinquedoChamadoAdapter extends RecyclerView.Adapter<ListaBrin
 
     @Override
     public void onBindViewHolder(@NonNull MyViewHolder holder, int position) {
+        DecimalFormat df = new DecimalFormat("0.00");
         Brinquedo brinquedo = listaBrinquedo.get(position);
         holder.nomeBrinquedo.setText(brinquedo.getNomeBrinquedo());
         holder.precoBrinquedo.setText(brinquedo.getPrecoBrinquedo());
+
+        holder.cifrao.setText("R$");
     }
 
 
@@ -58,8 +62,7 @@ public class ListaBrinquedoChamadoAdapter extends RecyclerView.Adapter<ListaBrin
 
         TextView nomeBrinquedo;
         TextView precoBrinquedo;
-        TextView qtdBrinquedo;
-        Button add, menos;
+        TextView cifrao;
 
 
         public MyViewHolder(@NonNull View itemView) {
@@ -67,33 +70,7 @@ public class ListaBrinquedoChamadoAdapter extends RecyclerView.Adapter<ListaBrin
 
             nomeBrinquedo = itemView.findViewById(R.id.textNomeBrinquedo);
             precoBrinquedo = itemView.findViewById(R.id.textPrecoBrinquedo);
-            qtdBrinquedo = itemView.findViewById(R.id.textQuantidadeBrinquedo);
-
-
-            add = itemView.findViewById(R.id.buttonAdd);
-            menos = itemView.findViewById(R.id.buttonMenos);
-
-
-            add.setOnClickListener(new View.OnClickListener() {
-                @Override
-                public void onClick(View v) {
-                    String qtdString;
-                    qtdInt = qtdInt + 1;
-                    qtdString = String.valueOf(qtdInt);
-                    qtdBrinquedo.setText(qtdString);
-                }
-            });
-
-            menos.setOnClickListener(new View.OnClickListener() {
-                @Override
-                public void onClick(View v) {
-                    String qtdString;
-                    qtdInt = qtdInt - 1;
-                    qtdString = String.valueOf(qtdInt);
-                    qtdBrinquedo.setText(qtdString);
-                }
-            });
-
+            cifrao = itemView.findViewById(R.id.textCifrao);
 
         }
     }

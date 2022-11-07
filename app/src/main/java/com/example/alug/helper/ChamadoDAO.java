@@ -33,7 +33,7 @@ public class ChamadoDAO implements IChamadoDAO{
         cv.put("horaInicio", chamado.getHoraInicio());
         cv.put("horaFim", chamado.getHoraFim());
         cv.put("dataVencimento", chamado.getDataVencimento());
-        cv.put("qtdBrinquedo", chamado.getQtdBrinquedo());
+
 
         try {
             escreve.insert(DbHelper.TABELA_CHAMADOS, null, cv);
@@ -70,7 +70,6 @@ public class ChamadoDAO implements IChamadoDAO{
         cv.put("horaInicio", chamado.getHoraInicio());
         cv.put("horaFim", chamado.getHoraFim());
         cv.put("dataVencimento", chamado.getDataVencimento());
-        cv.put("qtdBrinquedo", chamado.getQtdBrinquedo());
 
         try {
             String [] args = {chamado.getId().toString()};
@@ -81,6 +80,14 @@ public class ChamadoDAO implements IChamadoDAO{
         }
 
         return true;
+    }
+
+    public int getIDChamado(){
+
+        String sql  = "SELECT IFNULL (MAX (id) +1, 1) AS id FROM " + DbHelper.TABELA_CHAMADOS;
+        Cursor c = le.rawQuery(sql, null);
+
+        return c.getColumnIndex("id");
     }
 
     @Override
@@ -97,12 +104,12 @@ public class ChamadoDAO implements IChamadoDAO{
             @SuppressLint("Range") Long id = c.getLong(c.getColumnIndex("id"));
             @SuppressLint("Range") String nomeCliente = c.getString(c.getColumnIndex("nomeCliente"));
             @SuppressLint("Range") String endereco = c.getString(c.getColumnIndex("enderecoCliente"));
-            @SuppressLint("Range") String telefone = c.getString(c.getColumnIndex("telefoneCliente"));
+            @SuppressLint("Range") String telefone = c.getString(c.getColumnIndex("telefone"));
             @SuppressLint("Range") String data = c.getString(c.getColumnIndex("data"));
             @SuppressLint("Range") String horaInicio = c.getString(c.getColumnIndex("horaInicio"));
             @SuppressLint("Range") String horaFim = c.getString(c.getColumnIndex("horaFim"));
             @SuppressLint("Range") String dataVencimento = c.getString(c.getColumnIndex("dataVencimento"));
-            @SuppressLint("Range") String qtdBrinquedo = c.getString(c.getColumnIndex("qtdBrinquedo"));
+
 
             chamado.setId(id);
             chamado.setNomeCliente(nomeCliente);
@@ -112,10 +119,11 @@ public class ChamadoDAO implements IChamadoDAO{
             chamado.setHoraInicio(horaInicio);
             chamado.setHoraFim(horaFim);
             chamado.setDataVencimento(dataVencimento);
-            chamado.setQtdBrinquedo(qtdBrinquedo);
+
 
             chamados.add(chamado);
         }
             return chamados;
     }
+
 }

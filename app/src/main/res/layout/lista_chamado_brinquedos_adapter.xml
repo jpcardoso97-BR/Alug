@@ -11,65 +11,43 @@
         android:layout_width="0dp"
         android:layout_height="wrap_content"
         android:layout_marginStart="8dp"
-        android:layout_marginLeft="8dp"
         android:layout_marginTop="8dp"
-        android:layout_marginEnd="20dp"
-        android:layout_marginRight="20dp"
+        android:layout_marginEnd="8dp"
         android:padding="5dp"
         android:text="Brinquedo"
-        android:textSize="16sp"
+        android:textSize="20sp"
         android:textStyle="bold"
-        app:layout_constraintEnd_toStartOf="@+id/textQuantidadeBrinquedo"
+        app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent" />
 
-    <EditText
-        android:id="@+id/textQuantidadeBrinquedo"
-        android:layout_width="50dp"
-        android:layout_height="wrap_content"
-        android:layout_marginEnd="10dp"
-        android:ems="10"
-        android:hint="qtd"
-        android:inputType="number"
-        android:minHeight="48dp"
-        android:textAlignment="center"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toEndOf="@+id/textNomeBrinquedo"
-        app:layout_constraintTop_toTopOf="parent" />
-
-    <Button
-        android:id="@+id/buttonAdd"
-        android:layout_width="50dp"
+    <TextView
+        android:id="@+id/textCifrao"
+        android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_marginTop="12dp"
-        android:layout_marginEnd="4dp"
-        android:textAlignment="center"
-        app:icon="@drawable/ic_add"
-        app:layout_constraintEnd_toEndOf="@+id/textNomeBrinquedo"
+        android:layout_marginBottom="8dp"
+        android:padding="5dp"
+        android:text="R$"
+        android:textSize="16sp"
+        android:textStyle="bold"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintStart_toStartOf="@+id/textNomeBrinquedo"
         app:layout_constraintTop_toBottomOf="@+id/textNomeBrinquedo"
-        tools:ignore="SpeakableTextPresentCheck" />
-
-    <Button
-        android:id="@+id/buttonMenos"
-        android:layout_width="50dp"
-        android:layout_height="wrap_content"
-        android:layout_marginStart="24dp"
-        app:icon="@drawable/ic_emove"
-        app:layout_constraintBottom_toBottomOf="@+id/buttonAdd"
-        app:layout_constraintStart_toEndOf="@+id/buttonAdd"
-        app:layout_constraintTop_toTopOf="@+id/buttonAdd"
-        app:layout_constraintVertical_bias="0.0"
-        tools:ignore="SpeakableTextPresentCheck" />
+        app:layout_constraintVertical_bias="0.0" />
 
     <TextView
         android:id="@+id/textPrecoBrinquedo"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_marginBottom="8dp"
-        android:text="R$"
+        android:layout_marginStart="4dp"
+        android:padding="5dp"
+        android:text="00,00"
+        android:textColor="@color/teal_700"
         android:textSize="16sp"
         android:textStyle="bold"
-        app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintStart_toStartOf="@+id/textNomeBrinquedo" />
+        app:layout_constraintBottom_toBottomOf="@+id/textCifrao"
+        app:layout_constraintStart_toEndOf="@+id/textCifrao"
+        app:layout_constraintTop_toTopOf="@+id/textCifrao" />
 
 </androidx.constraintlayout.widget.ConstraintLayout>

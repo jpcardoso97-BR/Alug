@@ -1,6 +1,7 @@
 package com.example.alug.model;
 
 import java.io.Serializable;
+import java.util.List;
 
 public class Chamado implements Serializable {
     private Long id;
@@ -11,7 +12,10 @@ public class Chamado implements Serializable {
     private String horaInicio;
     private String horaFim;
     private String dataVencimento;
-    private String qtdBrinquedo;
+    private List<ItemChamado> itens;
+
+    public Chamado() {
+    }
 
     public Long getId() {
         return id;
@@ -77,11 +81,11 @@ public class Chamado implements Serializable {
         this.dataVencimento = dataVencimento;
     }
 
-    public String getQtdBrinquedo() {
-        return qtdBrinquedo;
+    public List<ItemChamado> getItens() {
+        return itens;
     }
 
-    public void setQtdBrinquedo(String qtdBrinquedo) {
-        this.qtdBrinquedo = qtdBrinquedo;
+    public void setItens(List<ItemChamado> itens) {
+        this.itens = itens;
     }
 }

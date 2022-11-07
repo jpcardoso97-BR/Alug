@@ -43,7 +43,7 @@ public class BrinquedoDAO implements IBrinquedoDAO{
     @Override
     public Boolean deletar(Brinquedo brinquedo) {
         try {
-            String [] args = {brinquedo.getId().toString()};
+            String [] args = {String.valueOf(brinquedo.getId())};
             escreveBrinquedo.delete(DbHelper.TABELA_BRINQUEDOS, "id=?", args);
             Log.e("INFO", "brinquedo removido com sucesso");
         }catch (Exception e){
@@ -61,7 +61,7 @@ public class BrinquedoDAO implements IBrinquedoDAO{
         cv.put("preco", brinquedo.getPrecoBrinquedo());
 
         try {
-            String [] args = {brinquedo.getId().toString()};
+            String [] args = {String.valueOf(brinquedo.getId())};
             escreveBrinquedo.update(DbHelper.TABELA_BRINQUEDOS, cv, "id=?", args);
             Log.e("INFO", "brinquedo atualizado com sucesso");
         }catch (Exception e){
@@ -81,7 +81,7 @@ public class BrinquedoDAO implements IBrinquedoDAO{
         while (c.moveToNext()) {
             Brinquedo brinquedo = new Brinquedo();
 
-            @SuppressLint("Range") Long id = c.getLong(c.getColumnIndex("id"));
+            @SuppressLint("Range") int id = c.getInt(c.getColumnIndex("id"));
             @SuppressLint("Range") String nomeBrinquedo = c.getString(c.getColumnIndex("nome"));
             @SuppressLint("Range") String precoBrinquedo = c.getString(c.getColumnIndex("preco"));
 

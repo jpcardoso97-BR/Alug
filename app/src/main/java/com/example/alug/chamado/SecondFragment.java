@@ -1,36 +1,45 @@
 package com.example.alug.chamado;
 
+import android.content.DialogInterface;
+import android.os.Build;
 import android.os.Bundle;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.AdapterView;
+import android.widget.EditText;
 import android.widget.LinearLayout;
 import android.widget.Toast;
 
 import androidx.annotation.NonNull;
+import androidx.annotation.RequiresApi;
+import androidx.appcompat.app.AlertDialog;
 import androidx.fragment.app.Fragment;
-import androidx.navigation.fragment.NavHostFragment;
 import androidx.recyclerview.widget.DividerItemDecoration;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
-import com.example.alug.R;
 import com.example.alug.adapter.ListaBrinquedoChamadoAdapter;
 
 
 import com.example.alug.databinding.FragmentSecondBinding;
+import com.example.alug.helper.ChamadoDAO;
 import com.example.alug.helperBrinquedo.BrinquedoDAO;
 import com.example.alug.helperBrinquedo.RecyclerItemClickListener;
+import com.example.alug.helperItemChamado.ItemChamadoDAO;
 import com.example.alug.model.Brinquedo;
+import com.example.alug.model.Chamado;
+import com.example.alug.model.ItemChamado;
 
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.List;
 
 public class SecondFragment extends Fragment {
 
     private FragmentSecondBinding binding;
     private List<Brinquedo> listaBrinquedo = new ArrayList<>();
+    private List<ItemChamado> listaItemChamado = new ArrayList<>();
     private ListaBrinquedoChamadoAdapter listaBrinquedoChamadoAdapter;
     String textNomeCliente;
     String textEndereco;
@@ -39,13 +48,14 @@ public class SecondFragment extends Fragment {
     String textHoraInicial;
     String textHoraFinal;
     String textDataVencimento;
-    Long idBrinquedo;
+
+
 
     @Override
     public View onCreateView(LayoutInflater inflater, ViewGroup container, Bundle savedInstanceState) {
 
       binding = FragmentSecondBinding.inflate(inflater, container, false);
-
+      //Recuperação dos dados do bundle
       Bundle bundle = new Bundle();
       bundle = getArguments();
       textNomeCliente = bundle.getString("nomeCliente");
@@ -61,9 +71,42 @@ public class SecondFragment extends Fragment {
           @Override
           public void onItemClick(View view, int position) {
               //recupera o item da lista
-              Brinquedo itemBrinquedo = listaBrinquedo.get(position);
-              idBrinquedo = itemBrinquedo.getId();
-              Toast.makeText(getContext(), itemBrinquedo.getNomeBrinquedo() + " selecionado", Toast.LENGTH_SHORT).show();
+              AlertDialog.Builder builder = new AlertDialog.Builder(getContext());
+              builder.setTitle("Quantidade");
+              builder.setMessage("Digite a quantidade");
+
+              EditText editquantidade = new EditText(getContext());
+              editquantidade.setText("1");
+
+              builder.setView(editquantidade);
+
+              builder.setPositiveButton("Confirmar", new DialogInterface.OnClickListener() {
+                  @Override
+                  public void onClick(DialogInterface dialog, int which) {
+                      String quantidade = editquantidade.getText().toString();
+
+                      Brinquedo itemBrinquedo = listaBrinquedo.get(position);
+                        ItemChamado itemChamado = new ItemChamado();
+                        itemChamado.setIdBrinquedo(itemBrinquedo.getId());
+                        itemChamado.setPrecoBrinquedo(Double.parseDouble(itemBrinquedo.getPrecoBrinquedo()));
+                        itemChamado.setQtdBrinquedo(Integer.parseInt(quantidade));
+
+
+                        listaItemChamado.add(itemChamado);
+
+                      Toast.makeText(getContext(), itemBrinquedo.getNomeBrinquedo() + " selecionado", Toast.LENGTH_SHORT).show();
+                  }
+              });
+
+              builder.setNegativeButton("Cancelar", new DialogInterface.OnClickListener() {
+                  @Override
+                  public void onClick(DialogInterface dialog, int which) {
+
+                  }
+              });
+
+              AlertDialog dialog = builder.create();
+              builder.show();
 
           }
 
@@ -86,10 +129,34 @@ public class SecondFragment extends Fragment {
         super.onViewCreated(view, savedInstanceState);
 
         binding.buttonSecond.setOnClickListener(new View.OnClickListener() {
+            @RequiresApi(api = Build.VERSION_CODES.N)
             @Override
             public void onClick(View view) {
-                NavHostFragment.findNavController(SecondFragment.this)
-                        .navigate(R.id.action_SecondFragment_to_FirstFragment);
+                ChamadoDAO chamadoDAO = new ChamadoDAO(getContext());
+                ItemChamadoDAO itemChamadoDAO = new ItemChamadoDAO(getContext());
+
+
+                if(!textNomeCliente.isEmpty() && !textContato.isEmpty() && !textEndereco.isEmpty() && !textData.isEmpty()
+               && !textHoraInicial.isEmpty() && !textHoraFinal.isEmpty() && !textDataVencimento.isEmpty()){
+                   Chamado chamado = new Chamado();
+                   chamado.setNomeCliente(textNomeCliente);
+                   chamado.setTelefone(textContato);
+                   chamado.setEndereco(textEndereco);
+                   chamado.setData(textData);
+                   chamado.setHoraInicio(textHoraInicial);
+                   chamado.setHoraFim(textHoraFinal);
+                   chamado.setDataVencimento(textDataVencimento);
+
+                   if (chamadoDAO.salvar(chamado)){
+                       Toast.makeText(getContext(),"Sucesso ao salvar chamado", Toast.LENGTH_SHORT).show();
+                   }
+
+                    int idChamado = chamadoDAO.getIDChamado();
+                   listaItemChamado.forEach(itemChamado -> {
+                       itemChamado.setIdChamado(idChamado);
+                       itemChamadoDAO.salvar(itemChamado);
+                   });
+               }
             }
         });
     }
