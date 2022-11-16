@@ -12,7 +12,7 @@ public class Chamado implements Serializable {
     private String horaInicio;
     private String horaFim;
     private String dataVencimento;
-    private List<ItemChamado> itens;
+    private Double valorTotal;
 
     public Chamado() {
     }
@@ -81,11 +81,11 @@ public class Chamado implements Serializable {
         this.dataVencimento = dataVencimento;
     }
 
-    public List<ItemChamado> getItens() {
-        return itens;
+    public Double getValorTotal() {
+        return valorTotal;
     }
 
-    public void setItens(List<ItemChamado> itens) {
-        this.itens = itens;
+    public void setValorTotal(Double valorTotal) {
+        this.valorTotal = valorTotal;
     }
 }

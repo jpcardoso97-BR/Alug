@@ -44,7 +44,6 @@ public class BrinquedoFragment extends Fragment {
         View root = binding.getRoot();
 
         //Adicionar evento de click
-
         binding.recyclerViewBrinquedo.addOnItemTouchListener(new RecyclerItemClickListener(getContext(), binding.recyclerViewBrinquedo, new RecyclerItemClickListener.OnItemClickListener() {
             @Override
             public void onItemClick(View view, int position) {

@@ -48,7 +48,7 @@ public class SecondFragment extends Fragment {
     String textHoraInicial;
     String textHoraFinal;
     String textDataVencimento;
-
+    Double valorTotal = 0.0;
 
 
     @Override
@@ -76,23 +76,27 @@ public class SecondFragment extends Fragment {
               builder.setMessage("Digite a quantidade");
 
               EditText editquantidade = new EditText(getContext());
+              
               editquantidade.setText("1");
 
               builder.setView(editquantidade);
 
+
               builder.setPositiveButton("Confirmar", new DialogInterface.OnClickListener() {
                   @Override
                   public void onClick(DialogInterface dialog, int which) {
-                      String quantidade = editquantidade.getText().toString();
+                      int quantidade = Integer.parseInt((editquantidade.getText().toString()));
 
                       Brinquedo itemBrinquedo = listaBrinquedo.get(position);
                         ItemChamado itemChamado = new ItemChamado();
                         itemChamado.setIdBrinquedo(itemBrinquedo.getId());
                         itemChamado.setPrecoBrinquedo(Double.parseDouble(itemBrinquedo.getPrecoBrinquedo()));
-                        itemChamado.setQtdBrinquedo(Integer.parseInt(quantidade));
+                        itemChamado.setQtdBrinquedo(quantidade);
 
 
                         listaItemChamado.add(itemChamado);
+                        
+                        valorTotal = itemChamado.getPrecoBrinquedo() + (valorTotal * quantidade);
 
                       Toast.makeText(getContext(), itemBrinquedo.getNomeBrinquedo() + " selecionado", Toast.LENGTH_SHORT).show();
                   }
@@ -146,6 +150,7 @@ public class SecondFragment extends Fragment {
                    chamado.setHoraInicio(textHoraInicial);
                    chamado.setHoraFim(textHoraFinal);
                    chamado.setDataVencimento(textDataVencimento);
+                   chamado.setValorTotal(valorTotal);
 
                    if (chamadoDAO.salvar(chamado)){
                        Toast.makeText(getContext(),"Sucesso ao salvar chamado", Toast.LENGTH_SHORT).show();

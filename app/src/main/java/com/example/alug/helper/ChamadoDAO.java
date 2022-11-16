@@ -33,6 +33,7 @@ public class ChamadoDAO implements IChamadoDAO{
         cv.put("horaInicio", chamado.getHoraInicio());
         cv.put("horaFim", chamado.getHoraFim());
         cv.put("dataVencimento", chamado.getDataVencimento());
+        cv.put("valorTotal", chamado.getValorTotal());
 
 
         try {
@@ -70,6 +71,7 @@ public class ChamadoDAO implements IChamadoDAO{
         cv.put("horaInicio", chamado.getHoraInicio());
         cv.put("horaFim", chamado.getHoraFim());
         cv.put("dataVencimento", chamado.getDataVencimento());
+        cv.put("valorTotal", chamado.getValorTotal());
 
         try {
             String [] args = {chamado.getId().toString()};
@@ -82,12 +84,18 @@ public class ChamadoDAO implements IChamadoDAO{
         return true;
     }
 
+    @SuppressLint("Range")
     public int getIDChamado(){
 
-        String sql  = "SELECT IFNULL (MAX (id) +1, 1) AS id FROM " + DbHelper.TABELA_CHAMADOS;
+        String sql  = "SELECT id FROM " + DbHelper.TABELA_CHAMADOS;
         Cursor c = le.rawQuery(sql, null);
 
-        return c.getColumnIndex("id");
+        int idChamado = 0;
+
+        c.moveToLast();
+        idChamado = c.getInt(c.getColumnIndex("id"));
+
+        return idChamado;
     }
 
     @Override
@@ -102,13 +110,14 @@ public class ChamadoDAO implements IChamadoDAO{
             Chamado chamado = new Chamado();
 
             @SuppressLint("Range") Long id = c.getLong(c.getColumnIndex("id"));
-            @SuppressLint("Range") String nomeCliente = c.getString(c.getColumnIndex("nomeCliente"));
-            @SuppressLint("Range") String endereco = c.getString(c.getColumnIndex("enderecoCliente"));
+            @SuppressLint("Range") String nomeCliente = c.getString(c.getColumnIndex("nome"));
+            @SuppressLint("Range") String endereco = c.getString(c.getColumnIndex("endereco"));
             @SuppressLint("Range") String telefone = c.getString(c.getColumnIndex("telefone"));
             @SuppressLint("Range") String data = c.getString(c.getColumnIndex("data"));
             @SuppressLint("Range") String horaInicio = c.getString(c.getColumnIndex("horaInicio"));
             @SuppressLint("Range") String horaFim = c.getString(c.getColumnIndex("horaFim"));
             @SuppressLint("Range") String dataVencimento = c.getString(c.getColumnIndex("dataVencimento"));
+            @SuppressLint("Range") Double valorTotal = c.getDouble(c.getColumnIndex("valorTotal"));
 
 
             chamado.setId(id);
@@ -119,7 +128,7 @@ public class ChamadoDAO implements IChamadoDAO{
             chamado.setHoraInicio(horaInicio);
             chamado.setHoraFim(horaFim);
             chamado.setDataVencimento(dataVencimento);
-
+            chamado.setValorTotal(valorTotal);
 
             chamados.add(chamado);
         }
