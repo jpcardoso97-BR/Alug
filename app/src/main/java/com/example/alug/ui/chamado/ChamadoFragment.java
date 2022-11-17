@@ -1,9 +1,11 @@
 package com.example.alug.ui.chamado;
 
+import android.content.Intent;
 import android.os.Bundle;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
+import android.widget.AdapterView;
 import android.widget.LinearLayout;
 import android.widget.TextView;
 
@@ -13,6 +15,7 @@ import com.example.alug.databinding.ContentMainBinding;
 import com.example.alug.databinding.FragmentListaChamadoRecyclerBinding;
 import com.example.alug.helper.ChamadoDAO;
 import com.example.alug.helperBrinquedo.BrinquedoDAO;
+import com.example.alug.helperBrinquedo.RecyclerItemClickListener;
 import com.example.alug.model.Chamado;
 
 import androidx.annotation.NonNull;
@@ -38,6 +41,28 @@ public class ChamadoFragment extends Fragment {
 
        binding = FragmentListaChamadoRecyclerBinding.inflate(inflater, container, false);
        View root = binding.getRoot();
+
+        //Adicionar evento de click
+        binding.recyclerViewChamado.addOnItemTouchListener(new RecyclerItemClickListener(getContext(), binding.recyclerViewChamado, new RecyclerItemClickListener.OnItemClickListener() {
+            @Override
+            public void onItemClick(AdapterView<?> parent, View view, int position, long id) {
+            }
+
+            @Override
+            public void onItemClick(View view, int position) {
+                Chamado chamadoSelecionado = listaChamado.get(position);
+
+                //Enviar dados para a proxima tela
+                Intent intent = new Intent(getContext(), GeraChamadoActivity.class);
+                intent.putExtra("chamadoSelecionado", chamadoSelecionado);
+                startActivity(intent);
+            }
+
+            @Override
+            public void onLongItemClick(View view, int position) {
+
+            }
+        }));
 
        return root;
    }
