@@ -69,14 +69,13 @@ public class ItemChamadoDAO implements IItemChamadoDAO{
         while (c.moveToNext()) {
             ItemChamado itemChamado = new ItemChamado();
 
-            @SuppressLint("Range") Long id = c.getLong(c.getColumnIndex("id"));
-           // @SuppressLint("Range") String nomeBrinquedo = c.getString(c.getColumnIndex("nome"));
+            @SuppressLint("Range") int id = c.getInt(c.getColumnIndex("id"));
             @SuppressLint("Range") double precoBrinquedo = Double.parseDouble(c.getString(c.getColumnIndex("preco")));
             @SuppressLint("Range") int qtdBrinquedo = Integer.parseInt(c.getString(c.getColumnIndex("qtd")));
             @SuppressLint("Range") int idChamado = Integer.parseInt(c.getString(c.getColumnIndex("idChamado")));
             @SuppressLint("Range") int idBrinquedo = Integer.parseInt(c.getString(c.getColumnIndex("idBrinquedo")));
 
-            //itemChamado.setIdItem(id);
+            itemChamado.setIdItemChamado(id);
             itemChamado.setPrecoBrinquedo(precoBrinquedo);
             itemChamado.setQtdBrinquedo(qtdBrinquedo);
             itemChamado.setIdChamado(idChamado);
@@ -87,4 +86,30 @@ public class ItemChamadoDAO implements IItemChamadoDAO{
 
             return itemChamados;
     }
+
+    public List<ItemChamado> listarBrinquedoPDF(int idChamado) {
+
+        List<ItemChamado> itemChamados = new ArrayList<>();
+
+        String sql  = "SELECT * FROM " + DbHelper.TABELA_ITEM_CHAMADO + " WHERE idChamado  = " + idChamado;
+        Cursor c = leItemChamado.rawQuery(sql, null);
+
+        while (c.moveToNext()) {
+            ItemChamado itemChamado = new ItemChamado();
+
+            @SuppressLint("Range") String nomeBrinquedo = c.getString(c.getColumnIndex("nome"));
+            @SuppressLint("Range") String precoBrinquedo = c.getString(c.getColumnIndex("preco"));
+            @SuppressLint("Range") int qtdBrinquedo = Integer.parseInt(c.getString(c.getColumnIndex("qtd")));
+
+
+            itemChamado.setNomeBrinquedo(nomeBrinquedo);
+            itemChamado.setPrecoBrinquedo(Double.parseDouble(precoBrinquedo));
+            itemChamado.setQtdBrinquedo(qtdBrinquedo);
+
+            itemChamados.add(itemChamado);
+        }
+
+        return itemChamados;
+    }
+
 }

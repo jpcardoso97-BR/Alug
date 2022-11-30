@@ -34,6 +34,7 @@ public class ChamadoFragment extends Fragment {
     private FragmentListaChamadoRecyclerBinding binding;
     private List<Chamado> listaChamado = new ArrayList<>();
     private ChamadoAdapter chamadoAdapter;
+    private Chamado chamadoSelecionado;
 
 
     public View onCreateView(@NonNull LayoutInflater inflater,
@@ -50,7 +51,7 @@ public class ChamadoFragment extends Fragment {
 
             @Override
             public void onItemClick(View view, int position) {
-                Chamado chamadoSelecionado = listaChamado.get(position);
+                chamadoSelecionado = listaChamado.get(position);
 
                 //Enviar dados para a proxima tela
                 Intent intent = new Intent(getContext(), GeraChamadoActivity.class);

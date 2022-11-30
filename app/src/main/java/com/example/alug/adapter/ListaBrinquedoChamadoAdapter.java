@@ -44,7 +44,6 @@ public class ListaBrinquedoChamadoAdapter extends RecyclerView.Adapter<ListaBrin
 
     @Override
     public void onBindViewHolder(@NonNull MyViewHolder holder, int position) {
-        DecimalFormat df = new DecimalFormat("0.00");
         Brinquedo brinquedo = listaBrinquedo.get(position);
         holder.nomeBrinquedo.setText(brinquedo.getNomeBrinquedo());
         holder.precoBrinquedo.setText(brinquedo.getPrecoBrinquedo());

@@ -94,4 +94,5 @@ public class BrinquedoDAO implements IBrinquedoDAO{
 
         return brinquedos;
     }
+
 }
