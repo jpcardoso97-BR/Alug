@@ -3,7 +3,7 @@ package com.example.alug.model;
 public class ItemChamado {
     private int idChamado;
     private String nomeBrinquedo;
-    private double precoBrinquedo;
+    private Double precoBrinquedo;
     private int qtdBrinquedo;
     private int idBrinquedo;
     private int idItemChamado;
@@ -19,11 +19,11 @@ public class ItemChamado {
         this.nomeBrinquedo = nomeBrinquedo;
     }
 
-    public double getPrecoBrinquedo() {
+    public Double getPrecoBrinquedo() {
         return precoBrinquedo;
     }
 
-    public void setPrecoBrinquedo(double precoBrinquedo) {
+    public void setPrecoBrinquedo(Double precoBrinquedo) {
         this.precoBrinquedo = precoBrinquedo;
     }
 

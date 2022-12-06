@@ -89,6 +89,7 @@ public class SecondFragment extends Fragment {
 
                       Brinquedo itemBrinquedo = listaBrinquedo.get(position);
                         ItemChamado itemChamado = new ItemChamado();
+                        itemChamado.setNomeBrinquedo(itemBrinquedo.getNomeBrinquedo());
                         itemChamado.setIdBrinquedo(itemBrinquedo.getId());
                         itemChamado.setPrecoBrinquedo(Double.parseDouble(itemBrinquedo.getPrecoBrinquedo()));
                         itemChamado.setQtdBrinquedo(quantidade);

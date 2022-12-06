@@ -16,6 +16,7 @@ import java.util.List;
 public class BrinquedoPDFAdapter extends RecyclerView.Adapter<BrinquedoPDFAdapter.MyViewHolder> {
 
     private List<ItemChamado> listaBrinquedoPDF;
+    private String qtdString;
 
     public BrinquedoPDFAdapter(List<ItemChamado> listaBrinquedoPDF) {
         this.listaBrinquedoPDF = listaBrinquedoPDF;
@@ -35,8 +36,9 @@ public class BrinquedoPDFAdapter extends RecyclerView.Adapter<BrinquedoPDFAdapte
     public void onBindViewHolder(@NonNull MyViewHolder holder, int position) {
         ItemChamado itemPDF = listaBrinquedoPDF.get(position);
         holder.nome.setText(itemPDF.getNomeBrinquedo());
-        holder.valor.setText((int) itemPDF.getPrecoBrinquedo());
-        holder.qtd.setText(itemPDF.getQtdBrinquedo());
+        holder.valor.setText(itemPDF.getPrecoBrinquedo().toString());
+        qtdString = String.valueOf(itemPDF.getQtdBrinquedo());
+        holder.qtd.setText(qtdString);
     }
 
 

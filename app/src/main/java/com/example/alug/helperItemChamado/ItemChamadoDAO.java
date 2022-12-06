@@ -28,6 +28,7 @@ public class ItemChamadoDAO implements IItemChamadoDAO{
     @Override
     public Boolean salvar(ItemChamado itemChamado) {
         ContentValues cv = new ContentValues();
+        cv.put("nome", itemChamado.getNomeBrinquedo());
         cv.put("preco", itemChamado.getPrecoBrinquedo());
         cv.put("qtd", itemChamado.getQtdBrinquedo());
         cv.put("idChamado", itemChamado.getIdChamado());
@@ -70,12 +71,14 @@ public class ItemChamadoDAO implements IItemChamadoDAO{
             ItemChamado itemChamado = new ItemChamado();
 
             @SuppressLint("Range") int id = c.getInt(c.getColumnIndex("id"));
+            @SuppressLint("Range") String nome = c.getString(c.getColumnIndex("nome"));
             @SuppressLint("Range") double precoBrinquedo = Double.parseDouble(c.getString(c.getColumnIndex("preco")));
             @SuppressLint("Range") int qtdBrinquedo = Integer.parseInt(c.getString(c.getColumnIndex("qtd")));
             @SuppressLint("Range") int idChamado = Integer.parseInt(c.getString(c.getColumnIndex("idChamado")));
             @SuppressLint("Range") int idBrinquedo = Integer.parseInt(c.getString(c.getColumnIndex("idBrinquedo")));
 
             itemChamado.setIdItemChamado(id);
+            itemChamado.setNomeBrinquedo(nome);
             itemChamado.setPrecoBrinquedo(precoBrinquedo);
             itemChamado.setQtdBrinquedo(qtdBrinquedo);
             itemChamado.setIdChamado(idChamado);
@@ -98,12 +101,12 @@ public class ItemChamadoDAO implements IItemChamadoDAO{
             ItemChamado itemChamado = new ItemChamado();
 
             @SuppressLint("Range") String nomeBrinquedo = c.getString(c.getColumnIndex("nome"));
-            @SuppressLint("Range") String precoBrinquedo = c.getString(c.getColumnIndex("preco"));
+            @SuppressLint("Range") double precoBrinquedo = Double.parseDouble(c.getString(c.getColumnIndex("preco")));
             @SuppressLint("Range") int qtdBrinquedo = Integer.parseInt(c.getString(c.getColumnIndex("qtd")));
 
 
             itemChamado.setNomeBrinquedo(nomeBrinquedo);
-            itemChamado.setPrecoBrinquedo(Double.parseDouble(precoBrinquedo));
+            itemChamado.setPrecoBrinquedo(precoBrinquedo);
             itemChamado.setQtdBrinquedo(qtdBrinquedo);
 
             itemChamados.add(itemChamado);
