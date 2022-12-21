@@ -5,6 +5,7 @@ import androidx.recyclerview.widget.DividerItemDecoration;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
+import android.Manifest;
 import android.annotation.SuppressLint;
 import android.graphics.Canvas;
 import android.graphics.Color;
@@ -14,6 +15,7 @@ import android.os.Bundle;
 import android.view.View;
 import android.widget.Button;
 import android.widget.TextView;
+import android.widget.Toast;
 
 import com.example.alug.R;
 import com.example.alug.adapter.BrinquedoPDFAdapter;
@@ -22,6 +24,9 @@ import com.example.alug.model.Chamado;
 import com.example.alug.model.ItemChamado;
 
 import java.io.File;
+import java.io.FileNotFoundException;
+import java.io.FileOutputStream;
+import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -42,6 +47,7 @@ public class GeraChamadoActivity extends AppCompatActivity {
     private TextView valorTotal;
     private Button buttonGeraPDF;
     private Chamado chamadoAtual;
+
 
 
     @SuppressLint("MissingInflatedId")
@@ -77,6 +83,15 @@ public class GeraChamadoActivity extends AppCompatActivity {
             carregarBrinquedoPDF();
         }
 
+        //Permissão para ler e escrever na memoria
+        String permissoes[] = new String[]{
+                Manifest.permission.WRITE_EXTERNAL_STORAGE,
+                Manifest.permission.READ_EXTERNAL_STORAGE,
+        };
+
+        Util.validate(this,17, permissoes);
+
+
         buttonGeraPDF.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
@@ -84,6 +99,8 @@ public class GeraChamadoActivity extends AppCompatActivity {
             }
         });
     }
+
+
 
     public void carregarBrinquedoPDF(){
         ItemChamadoDAO itemChamadoDAO = new ItemChamadoDAO(getApplicationContext());
@@ -104,24 +121,97 @@ public class GeraChamadoActivity extends AppCompatActivity {
         PdfDocument pdfDocument = new PdfDocument();
 
         //Especifica detalhes da pagina
-        PdfDocument.PageInfo detalhesDaPagina = new PdfDocument.PageInfo.Builder(500, 600, 1).create();
+        PdfDocument.PageInfo detalhesDaPagina = new PdfDocument.PageInfo.Builder(595, 842, 1).create();
 
         //Cria a pagina
         PdfDocument.Page novaPagina = pdfDocument.startPage(detalhesDaPagina);
 
+        //Formatações
+        Paint titulo1 = new Paint();
+        titulo1.setTextAlign(Paint.Align.CENTER);
+        titulo1.setTextSize(13);
+
+        Paint corPreto = new Paint();
+        corPreto.setColor(Color.BLACK);
+
+        Paint titulo2 = new Paint();
+        titulo2.setStyle(Paint.Style.FILL_AND_STROKE);
+        titulo2.setTextSize(15);
+        titulo2.setTextAlign(Paint.Align.CENTER);
+
+        Paint tituloEvento = new Paint();
+        tituloEvento.setTextSize(13);
+        tituloEvento.setStyle(Paint.Style.FILL_AND_STROKE);
+
+        Paint dadosBrink = new Paint();
+        dadosBrink.setTextSize(10);
+
+
+        //Conteúdo
+
+        //Bordas
         Canvas canvas = novaPagina.getCanvas();
+        canvas.drawLine(20, 20, 575, 20, corPreto);
+        canvas.drawLine(20, 20, 20, 822, corPreto);
+        canvas.drawLine(20, 822, 575, 822, corPreto);
+        canvas.drawLine(575, 20, 575, 822, corPreto);
 
-        Paint corDoTexto = new Paint();
-        corDoTexto.setColor(Color.BLACK);
+        //Titulos
+        canvas.drawText("ORÇAMENTO DE LOCAÇÃO DE BRINQUEDOS", 297, 35, titulo1);
+        canvas.drawText("BRINK Pai D´égua - Locação de brinquedos para festa e eventos", 297, 70, titulo2);
 
-        canvas.drawText(nome.getText().toString(), 105, 100, corDoTexto);
+        //Dados Brink
+        canvas.drawText("End.:Rua do Una n.246 - Telegrafo", 25, 100, dadosBrink);
+        canvas.drawText("CNPJ:25.331.843/0001-00", 25, 120, dadosBrink);
+        canvas.drawText("Fone: 91-98132-8797", 25, 140, dadosBrink);
+        canvas.drawText("E-mail: brinkpaidegua@gmail.com", 25, 160, dadosBrink);
+        canvas.drawText("Instagram: @brinkapaidegua",25, 180, dadosBrink);
+        canvas.drawText("Site: www.brinkpaidegua.com", 25, 200, dadosBrink);
+        canvas.drawText("Fanpage: BRINK PaiD´égua", 25, 220, dadosBrink);
+        canvas.drawLine(20, 225, 575, 225, corPreto);
+
+        //Dados evento
+        canvas.drawText("PEDIDO", 50, 247, tituloEvento);
+        canvas.drawText(chamadoAtual.getId().toString(), 65, 275, corPreto);
+        canvas.drawLine(125, 225, 125, 285, corPreto);
+
+        canvas.drawText("DATA DO EVENTO", 155, 247, tituloEvento);
+        canvas.drawText(chamadoAtual.getData(), 175, 275, corPreto);
+        canvas.drawLine(290, 225, 290, 285, corPreto);
+
+        canvas.drawText("INÍCIO", 345, 247, tituloEvento);
+        canvas.drawText(chamadoAtual.getHoraInicio() + "h", 345, 275, corPreto);
+        canvas.drawLine(435, 225, 435, 285, corPreto);
+
+        canvas.drawText("TERMINO", 480, 247, tituloEvento);
+        canvas.drawText(chamadoAtual.getHoraFim() + "h", 490, 275, corPreto);
+        canvas.drawLine(20, 255, 575, 255, corPreto);
+
+
+
+
+
+
+
+        canvas.drawLine(20, 285, 575, 285, corPreto);
+
 
         //Finaliza pagina
         pdfDocument.finishPage(novaPagina);
 
         //Selecionar diretorio para o PDF
-        String targetPDF = "/sdcard/downloads/pdfAlugMais";
+        @SuppressLint("SdCardPath") String targetPDF = "/sdcard/Download/" + chamadoAtual.getNomeCliente() + "- AlugMais.pdf";
         File filePath = new File(targetPDF);
+
+        try{
+            pdfDocument.writeTo(new FileOutputStream(filePath));
+            Toast.makeText(this,"PDF gerado com sucesso!", Toast.LENGTH_LONG).show();
+        } catch (IOException e) {
+            e.printStackTrace();
+            Toast.makeText(this,"Falha ao gerar o PDF", Toast.LENGTH_LONG).show();
+        }
+
+        pdfDocument.close();
     }
 
 }
