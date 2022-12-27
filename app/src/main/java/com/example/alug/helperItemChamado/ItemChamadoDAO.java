@@ -47,14 +47,14 @@ public class ItemChamadoDAO implements IItemChamadoDAO{
     @Override
     public Boolean deletar(ItemChamado itemChamado) {
 
-      /*  try {
-            String [] args = {itemChamado.getIdItem().toString()};
-            escreveItemChamado.delete(DbHelper.TABELA_ITEM_CHAMADO, "id=?", args);
+       try {
+            String [] args = {String.valueOf(itemChamado.getIdChamado())};
+            escreveItemChamado.delete(DbHelper.TABELA_ITEM_CHAMADO, "idChamado=?", args);
             Log.e("INFO", "brinquedo removido com sucesso");
         }catch (Exception e){
             Log.e("INFO", "Erro ao remover brinquedo" + e.getMessage());
             return false;
-        }*/
+        }
 
         return true;
     }

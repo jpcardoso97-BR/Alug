@@ -1,5 +1,6 @@
 package com.example.alug.ui.chamado;
 
+import android.content.DialogInterface;
 import android.content.Intent;
 import android.os.Bundle;
 import android.view.LayoutInflater;
@@ -8,6 +9,7 @@ import android.view.ViewGroup;
 import android.widget.AdapterView;
 import android.widget.LinearLayout;
 import android.widget.TextView;
+import android.widget.Toast;
 
 import com.example.alug.adapter.BrinquedoAdapter;
 import com.example.alug.adapter.ChamadoAdapter;
@@ -16,9 +18,12 @@ import com.example.alug.databinding.FragmentListaChamadoRecyclerBinding;
 import com.example.alug.helper.ChamadoDAO;
 import com.example.alug.helperBrinquedo.BrinquedoDAO;
 import com.example.alug.helperBrinquedo.RecyclerItemClickListener;
+import com.example.alug.helperItemChamado.ItemChamadoDAO;
 import com.example.alug.model.Chamado;
+import com.example.alug.model.ItemChamado;
 
 import androidx.annotation.NonNull;
+import androidx.appcompat.app.AlertDialog;
 import androidx.fragment.app.Fragment;
 import androidx.lifecycle.ViewModelProvider;
 import androidx.recyclerview.widget.DividerItemDecoration;
@@ -33,8 +38,10 @@ public class ChamadoFragment extends Fragment {
 
     private FragmentListaChamadoRecyclerBinding binding;
     private List<Chamado> listaChamado = new ArrayList<>();
+    private List<ItemChamado> lisaItemChamado = new ArrayList<>();
     private ChamadoAdapter chamadoAdapter;
     private Chamado chamadoSelecionado;
+    private ItemChamado itemChamadoSelecionado;
 
 
     public View onCreateView(@NonNull LayoutInflater inflater,
@@ -61,7 +68,37 @@ public class ChamadoFragment extends Fragment {
 
             @Override
             public void onLongItemClick(View view, int position) {
+                //Apaga chamado
+                chamadoSelecionado = listaChamado.get(position);
+                itemChamadoSelecionado = lisaItemChamado.get(position);
 
+                AlertDialog.Builder dialog = new AlertDialog.Builder(getContext());
+
+                //Config titulo da mensagem
+                dialog.setTitle("Confirmar exclusão");
+                dialog.setMessage("Deseja excluir:  " + chamadoSelecionado.getNomeCliente());
+
+                dialog.setPositiveButton("Sim", new DialogInterface.OnClickListener() {
+                    @Override
+                    public void onClick(DialogInterface dialog, int which) {
+                        ChamadoDAO chamadoDAO = new ChamadoDAO(getContext());
+                        ItemChamadoDAO itemChamadoDAO = new ItemChamadoDAO(getContext());
+
+                        if (chamadoDAO.deletar(chamadoSelecionado)){
+                            itemChamadoDAO.deletar(itemChamadoSelecionado);
+                            carregarListaChamado();
+                            Toast.makeText(getContext(), "Sucesso ao excluir o brinquedo", Toast.LENGTH_SHORT).show();
+                        }else{
+                            Toast.makeText(getContext(), "Erro ao excluir o brinquedo", Toast.LENGTH_SHORT).show();
+                        }
+                    }
+                });
+
+                dialog.setNegativeButton("Não", null);
+
+                //Exibir dialog
+                dialog.create();
+                dialog.show();
             }
         }));
 
@@ -81,9 +118,15 @@ public class ChamadoFragment extends Fragment {
         binding.recyclerViewChamado.setAdapter(chamadoAdapter);
     }
 
+    public void carregarListaItemChamado(){
+        ItemChamadoDAO itemChamadoDAO = new ItemChamadoDAO(getContext());
+        lisaItemChamado = itemChamadoDAO.listarItemChamado();
+    }
+
     @Override
     public void onStart() {
         carregarListaChamado();
+        carregarListaItemChamado();
         super.onStart();
     }
 

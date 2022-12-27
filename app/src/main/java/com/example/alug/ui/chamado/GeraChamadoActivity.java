@@ -10,6 +10,7 @@ import android.annotation.SuppressLint;
 import android.graphics.Canvas;
 import android.graphics.Color;
 import android.graphics.Paint;
+import android.graphics.Rect;
 import android.graphics.pdf.PdfDocument;
 import android.os.Bundle;
 import android.view.View;
@@ -34,7 +35,6 @@ public class GeraChamadoActivity extends AppCompatActivity {
 
     private List<ItemChamado> listaBrinquedoPDF = new ArrayList<>();
     private BrinquedoPDFAdapter brinquedoPDFAdapter;
-
     private RecyclerView recyclerView;
     private int idChamado;
     private TextView nome;
@@ -47,6 +47,8 @@ public class GeraChamadoActivity extends AppCompatActivity {
     private TextView valorTotal;
     private Button buttonGeraPDF;
     private Chamado chamadoAtual;
+    private ItemChamado brinquedoAtual;
+    private String nomeBrinquedo;
 
 
 
@@ -57,6 +59,8 @@ public class GeraChamadoActivity extends AppCompatActivity {
         setContentView(R.layout.activity_gera_chamado);
 
         recyclerView = findViewById(R.id.recyclerViewPDF);
+
+
 
         nome = findViewById(R.id.textViewNomePDF);
         endereco = findViewById(R.id.textViewEnderecoCliente);
@@ -143,6 +147,11 @@ public class GeraChamadoActivity extends AppCompatActivity {
         tituloEvento.setTextSize(13);
         tituloEvento.setStyle(Paint.Style.FILL_AND_STROKE);
 
+        Paint tituloEventoVermelho = new Paint();
+        tituloEventoVermelho.setTextSize(13);
+        tituloEventoVermelho.setStyle(Paint.Style.FILL_AND_STROKE);
+        tituloEventoVermelho.setColor(Color.RED);
+
         Paint dadosBrink = new Paint();
         dadosBrink.setTextSize(10);
 
@@ -160,7 +169,7 @@ public class GeraChamadoActivity extends AppCompatActivity {
         canvas.drawText("ORÇAMENTO DE LOCAÇÃO DE BRINQUEDOS", 297, 35, titulo1);
         canvas.drawText("BRINK Pai D´égua - Locação de brinquedos para festa e eventos", 297, 70, titulo2);
 
-        //Dados Brink
+        //Dados empresa
         canvas.drawText("End.:Rua do Una n.246 - Telegrafo", 25, 100, dadosBrink);
         canvas.drawText("CNPJ:25.331.843/0001-00", 25, 120, dadosBrink);
         canvas.drawText("Fone: 91-98132-8797", 25, 140, dadosBrink);
@@ -187,12 +196,38 @@ public class GeraChamadoActivity extends AppCompatActivity {
         canvas.drawText(chamadoAtual.getHoraFim() + "h", 490, 275, corPreto);
         canvas.drawLine(20, 255, 575, 255, corPreto);
 
+        canvas.drawText("NOME: " + chamadoAtual.getNomeCliente(), 25, 305, tituloEvento);
+        canvas.drawLine(20, 315, 575, 315, corPreto);
+
+        canvas.drawText("CONTATO: " + chamadoAtual.getTelefone(), 25, 335, tituloEvento);
+        canvas.drawLine(20, 345, 575, 345, corPreto);
+
+        canvas.drawLine(290,315, 290, 345, corPreto );
+        canvas.drawText("VENCIMENTO DA PROPOSTA: " + chamadoAtual.getDataVencimento(), 295, 335, tituloEventoVermelho);
+
+        canvas.drawText("ENDEREÇO: " + chamadoAtual.getEndereco(), 25, 365, tituloEvento);
+        canvas.drawLine(20, 375, 575, 375, corPreto);
+
+        canvas.drawText("DESCRIÇÃO", 50, 400, tituloEvento);
+        canvas.drawLine(20, 415, 575, 415, corPreto);
+
+        // Lista de brinquedos
+        int n = 0;
+        int y = 430;
+        while (listaBrinquedoPDF.size() > n){
+            brinquedoAtual = listaBrinquedoPDF.get(n);
+            canvas.drawText(String.valueOf(brinquedoAtual.getNomeBrinquedo()), 50, y, corPreto);
+            y = y + 10;
+            canvas.drawLine(20, y, 575, y, corPreto);
+            y = y + 15;
+            n = n + 1;
+        }
 
 
 
 
 
-
+        //Borda Final
         canvas.drawLine(20, 285, 575, 285, corPreto);
 
 
