@@ -10,7 +10,6 @@ import android.annotation.SuppressLint;
 import android.graphics.Canvas;
 import android.graphics.Color;
 import android.graphics.Paint;
-import android.graphics.Rect;
 import android.graphics.pdf.PdfDocument;
 import android.os.Bundle;
 import android.view.View;
@@ -25,7 +24,6 @@ import com.example.alug.model.Chamado;
 import com.example.alug.model.ItemChamado;
 
 import java.io.File;
-import java.io.FileNotFoundException;
 import java.io.FileOutputStream;
 import java.io.IOException;
 import java.util.ArrayList;
@@ -155,9 +153,6 @@ public class GeraChamadoActivity extends AppCompatActivity {
         Paint dadosBrink = new Paint();
         dadosBrink.setTextSize(10);
 
-
-        //Conteúdo
-
         //Bordas
         Canvas canvas = novaPagina.getCanvas();
         canvas.drawLine(20, 20, 575, 20, corPreto);
@@ -165,7 +160,7 @@ public class GeraChamadoActivity extends AppCompatActivity {
         canvas.drawLine(20, 822, 575, 822, corPreto);
         canvas.drawLine(575, 20, 575, 822, corPreto);
 
-        //Titulos
+        //Titulos Iniciais
         canvas.drawText("ORÇAMENTO DE LOCAÇÃO DE BRINQUEDOS", 297, 35, titulo1);
         canvas.drawText("BRINK Pai D´égua - Locação de brinquedos para festa e eventos", 297, 70, titulo2);
 
@@ -208,20 +203,71 @@ public class GeraChamadoActivity extends AppCompatActivity {
         canvas.drawText("ENDEREÇO: " + chamadoAtual.getEndereco(), 25, 365, tituloEvento);
         canvas.drawLine(20, 375, 575, 375, corPreto);
 
-        canvas.drawText("DESCRIÇÃO", 50, 400, tituloEvento);
-        canvas.drawLine(20, 415, 575, 415, corPreto);
+        canvas.drawText("DESCRIÇÃO", 100, 397, tituloEvento);
+        canvas.drawLine(250, 375, 250, 413, corPreto);
+        canvas.drawText("QTD", 270, 397, tituloEvento);
+        canvas.drawLine(320, 375, 320, 413, corPreto);
+        canvas.drawText("VALOR R$", 350, 397, tituloEvento);
+        canvas.drawLine(445, 375, 445, 413, corPreto);
+        canvas.drawText("V.TOTAL R$", 475, 397, tituloEvento);
+        canvas.drawLine(20, 413, 575, 413, corPreto);
 
-        // Lista de brinquedos
+        //Lista de brinquedos
         int n = 0;
         int y = 430;
+        double resultado;
+        double somaTotal = 0;
+
         while (listaBrinquedoPDF.size() > n){
             brinquedoAtual = listaBrinquedoPDF.get(n);
-            canvas.drawText(String.valueOf(brinquedoAtual.getNomeBrinquedo()), 50, y, corPreto);
-            y = y + 10;
+            canvas.drawText(String.valueOf(brinquedoAtual.getNomeBrinquedo()), 55, y, corPreto);
+            canvas.drawText(String.valueOf(brinquedoAtual.getQtdBrinquedo()), 280, y, corPreto);
+            canvas.drawText(String.valueOf(brinquedoAtual.getPrecoBrinquedo()), 360, y, corPreto);
+            resultado = (brinquedoAtual.getPrecoBrinquedo() * brinquedoAtual.getQtdBrinquedo());
+            canvas.drawText(String.valueOf(resultado), 485, y, corPreto);
+            somaTotal = somaTotal + (brinquedoAtual.getPrecoBrinquedo() * brinquedoAtual.getQtdBrinquedo());
+            y = y + 5;
             canvas.drawLine(20, y, 575, y, corPreto);
             y = y + 15;
             n = n + 1;
         }
+
+        //(linha horizontal)
+        canvas.drawLine(20, 575, 575, 575, corPreto);
+
+        //TRANSPORTE
+        canvas.drawText("TRANSPORTE", 40, 595, tituloEvento);
+
+        //(linha vertical) TRANSPORTE |
+        canvas.drawLine(140, 575, 140, 605, corPreto);
+
+        //TRANSPORTE | R$ 60
+        canvas.drawText("R$ 60", 150, 595, tituloEventoVermelho);
+
+        //(linha vertical) TRANSPORTE | R$ 60 |
+        canvas.drawLine(190, 575, 190, 605, corPreto);
+
+        //TRANSPORTE | R$ 60 | DESCONTO
+        canvas.drawText("DESCONTO", 200, 595, tituloEvento);
+
+        //(linha vertical) TRANSPORTE | R$ 60 | DESCONTO |
+        canvas.drawLine(280, 575, 280, 605, corPreto);
+
+        //(linha vertical) TRANSPORTE | R$ 60 | DESCONTO |      |
+        canvas.drawLine(350, 575, 350, 605, corPreto);
+
+        //TRANSPORTE | R$ 60 | DESCONTO |      | VALOR TOTAL
+        canvas.drawText("VALOR TOTAL", 360, 595, tituloEvento);
+
+        //(linha vertical) TRANSPORTE | R$ 60 | DESCONTO |      | VALOR TOTAL |
+        canvas.drawLine(450, 575, 450, 605, corPreto);
+
+        //TRANSPORTE | R$ 60 | DESCONTO |      | VALOR TOTAL | R$ 00.00
+        canvas.drawText("R$ " + somaTotal, 485, 595, tituloEventoVermelho);
+
+        //(linha horizontal)
+        canvas.drawLine(20, 605, 575, 605, corPreto);
+
 
 
 
