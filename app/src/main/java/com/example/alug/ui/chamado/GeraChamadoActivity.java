@@ -268,10 +268,50 @@ public class GeraChamadoActivity extends AppCompatActivity {
         //(linha horizontal)
         canvas.drawLine(20, 605, 575, 605, corPreto);
 
+        //Dados de locação
+        canvas.drawText("1- O pagamento do serviço de locação de brinquedos é efetuado com entrada de 50% para confir-", 25, 620, tituloEvento);
+        canvas.drawText("mação da data do seu evento, e o saldo restante no ato da montagem dos brinquedos.", 25, 635, tituloEvento);
+        canvas.drawText("2- Após a aprovação do orçamento, entraremos em contato para a assinatura do contrato.", 25, 650, tituloEvento);
+        canvas.drawText("3- O serviço de locação tem a duração de 4 horas de evento, a instalação poderá ser realizada", 25, 665, tituloEvento);
+        canvas.drawText("(1 hora antes do evento)", 25, 680, tituloEvento);
+        canvas.drawText("4- TRANSPORTE GRÁTIS para bairros de Belém acima de 3 brinquedos, endereços localizados", 25, 695, tituloEvento);
+        canvas.drawText("fora da grande Belém taxa de transporte consultar a localidade", 25, 710, tituloEvento);
+        canvas.drawText("Dados do depósito:  Nome: Michel Washington Monteiro Rabelo", 25, 730, tituloEventoVermelho);
+        canvas.drawText("Pix:  Cel: (91)98132-8797 / Pix:  CNPJ: 25.331.843/0001-00", 25, 745, tituloEventoVermelho);
 
+        //Rodapé
+        //(linha horizontal)
+        canvas.drawLine(20, 765, 575, 765, corPreto);
 
+        //MONITOR
+        canvas.drawText("MONITOR", 50,780, tituloEvento);
 
+        //(linha vertical) MONITOR |
+        canvas.drawLine(140, 765, 140, 790, corPreto);
 
+        //MONITOR |  1
+        canvas.drawText("1", 210, 780, tituloEventoVermelho);
+
+        //(linha vertical) MONITOR |   1   |
+        canvas.drawLine(280, 765, 280, 790, corPreto);
+
+        // MONITOR |   1   |   VALOR LOCAÇÃO
+        canvas.drawText("VALOR LOCAÇÃO", 320, 780, tituloEvento);
+
+        //(linha vertical) MONITOR |   1   |  VALOR LOCAÇÃO  |
+        canvas.drawLine(450, 765, 450, 790, corPreto);
+
+        //MONITOR |   1   |  VALOR LOCAÇÃO  |  R$360
+        canvas.drawText("R$360", 490, 780, tituloEventoVermelho);
+
+        //(linha horizontal)
+        canvas.drawLine(20, 790, 575, 790, corPreto);
+
+        canvas.drawText("Assinatura:", 140, 810, corPreto);
+        canvas.drawLine(205, 810, 350, 810, corPreto);
+
+        canvas.drawText("Locador(a):", 470, 805, corPreto);
+        canvas.drawText("Michel Rabelo", 460, 818, corPreto);
 
         //Borda Final
         canvas.drawLine(20, 285, 575, 285, corPreto);
