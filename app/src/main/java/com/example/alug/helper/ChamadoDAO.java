@@ -34,6 +34,9 @@ public class ChamadoDAO implements IChamadoDAO{
         cv.put("horaFim", chamado.getHoraFim());
         cv.put("dataVencimento", chamado.getDataVencimento());
         cv.put("valorTotal", chamado.getValorTotal());
+        cv.put("numeroMonitores", chamado.getNumeroMonitores());
+        cv.put("valorTransporte", chamado.getValorTransporte());
+        cv.put("desconto", chamado.getDesconto());
 
 
         try {
@@ -72,6 +75,9 @@ public class ChamadoDAO implements IChamadoDAO{
         cv.put("horaFim", chamado.getHoraFim());
         cv.put("dataVencimento", chamado.getDataVencimento());
         cv.put("valorTotal", chamado.getValorTotal());
+        cv.put("numeroMonitores", chamado.getNumeroMonitores());
+        cv.put("valorTransporte", chamado.getValorTransporte());
+        cv.put("desconto", chamado.getDesconto());
 
         try {
             String [] args = {chamado.getId().toString()};
@@ -118,6 +124,9 @@ public class ChamadoDAO implements IChamadoDAO{
             @SuppressLint("Range") String horaFim = c.getString(c.getColumnIndex("horaFim"));
             @SuppressLint("Range") String dataVencimento = c.getString(c.getColumnIndex("dataVencimento"));
             @SuppressLint("Range") Double valorTotal = c.getDouble(c.getColumnIndex("valorTotal"));
+            @SuppressLint("Range") String numeroMonitores = c.getString(c.getColumnIndex("numeroMonitores"));
+            @SuppressLint("Range") Double valorTransporte = c.getDouble(c.getColumnIndex("valorTransporte"));
+            @SuppressLint("Range") Double desconto = c.getDouble(c.getColumnIndex("desconto"));
 
 
             chamado.setId(id);
@@ -129,6 +138,9 @@ public class ChamadoDAO implements IChamadoDAO{
             chamado.setHoraFim(horaFim);
             chamado.setDataVencimento(dataVencimento);
             chamado.setValorTotal(valorTotal);
+            chamado.setNumeroMonitores(numeroMonitores);
+            chamado.setValorTransporte(valorTransporte);
+            chamado.setDesconto(desconto);
 
             chamados.add(chamado);
         }

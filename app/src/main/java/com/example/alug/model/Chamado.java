@@ -13,6 +13,9 @@ public class Chamado implements Serializable {
     private String horaFim;
     private String dataVencimento;
     private Double valorTotal;
+    private String numeroMonitores;
+    private Double valorTransporte;
+    private Double desconto;
 
     public Chamado() {
     }
@@ -87,5 +90,29 @@ public class Chamado implements Serializable {
 
     public void setValorTotal(Double valorTotal) {
         this.valorTotal = valorTotal;
+    }
+
+    public String getNumeroMonitores() {
+        return numeroMonitores;
+    }
+
+    public void setNumeroMonitores(String numeroMonitores) {
+        this.numeroMonitores = numeroMonitores;
+    }
+
+    public Double getValorTransporte() {
+        return valorTransporte;
+    }
+
+    public void setValorTransporte(Double valorTransporte) {
+        this.valorTransporte = valorTransporte;
+    }
+
+    public Double getDesconto() {
+        return desconto;
+    }
+
+    public void setDesconto(Double desconto) {
+        this.desconto = desconto;
     }
 }

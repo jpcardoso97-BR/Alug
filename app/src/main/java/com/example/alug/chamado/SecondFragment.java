@@ -52,6 +52,9 @@ public class SecondFragment extends Fragment {
     String textHoraInicial;
     String textHoraFinal;
     String textDataVencimento;
+    String textNumeroMonitores;
+    String textValorTransporte;
+    String textDesconto;
     Double valorTotal = 0.0;
 
 
@@ -69,6 +72,9 @@ public class SecondFragment extends Fragment {
       textHoraInicial = bundle.getString("horaInicial");
       textHoraFinal = bundle.getString("horaFinal");
       textDataVencimento = bundle.getString("dataVencimento");
+      textNumeroMonitores = bundle.getString("numeroMonitores");
+      textValorTransporte = bundle.getString("valorTransporte");
+      textDesconto = bundle.getString("desconto");
 
 
       binding.recyclerListaBrinquedoChamado.addOnItemTouchListener(new RecyclerItemClickListener(getContext(), binding.recyclerListaBrinquedoChamado, new RecyclerItemClickListener.OnItemClickListener() {
@@ -80,7 +86,6 @@ public class SecondFragment extends Fragment {
               builder.setMessage("Digite a quantidade");
 
               EditText editquantidade = new EditText(getContext());
-              
               editquantidade.setText("1");
 
               builder.setView(editquantidade);
@@ -102,6 +107,10 @@ public class SecondFragment extends Fragment {
                         listaItemChamado.add(itemChamado);
                         
                         valorTotal = itemChamado.getPrecoBrinquedo() + (valorTotal * quantidade);
+                       /* valorTotal = Double.valueOf(valorTotal + textValorTransporte);
+                        if (textDesconto != null){
+                            valorTotal = Double.valueOf(valorTotal + textDesconto);
+                        }*/
 
                       Toast.makeText(getContext(), itemBrinquedo.getNomeBrinquedo() + " selecionado", Toast.LENGTH_SHORT).show();
                   }
@@ -146,7 +155,7 @@ public class SecondFragment extends Fragment {
 
 
                 if(!textNomeCliente.isEmpty() && !textContato.isEmpty() && !textEndereco.isEmpty() && !textData.isEmpty()
-               && !textHoraInicial.isEmpty() && !textHoraFinal.isEmpty() && !textDataVencimento.isEmpty()){
+               && !textHoraInicial.isEmpty() && !textHoraFinal.isEmpty() && !textDataVencimento.isEmpty() && !textNumeroMonitores.isEmpty() && !textValorTransporte.isEmpty()){
                    Chamado chamado = new Chamado();
                    chamado.setNomeCliente(textNomeCliente);
                    chamado.setTelefone(textContato);
@@ -156,6 +165,9 @@ public class SecondFragment extends Fragment {
                    chamado.setHoraFim(textHoraFinal);
                    chamado.setDataVencimento(textDataVencimento);
                    chamado.setValorTotal(valorTotal);
+                   chamado.setNumeroMonitores(textNumeroMonitores);
+                   chamado.setValorTransporte(Double.valueOf(textValorTransporte));
+                   chamado.setDesconto(Double.valueOf(textDesconto));
 
                    if (chamadoDAO.salvar(chamado)){
                        Toast.makeText(getContext(),"Sucesso ao salvar chamado", Toast.LENGTH_SHORT).show();

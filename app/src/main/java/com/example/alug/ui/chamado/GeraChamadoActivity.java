@@ -43,10 +43,13 @@ public class GeraChamadoActivity extends AppCompatActivity {
     private TextView horaFinal;
     private TextView dataVencimento;
     private TextView valorTotal;
+    private TextView numeroMonitores;
+    private TextView valorTransporte;
+    private TextView desconto;
     private Button buttonGeraPDF;
     private Chamado chamadoAtual;
     private ItemChamado brinquedoAtual;
-    private String nomeBrinquedo;
+
 
 
 
@@ -59,7 +62,6 @@ public class GeraChamadoActivity extends AppCompatActivity {
         recyclerView = findViewById(R.id.recyclerViewPDF);
 
 
-
         nome = findViewById(R.id.textViewNomePDF);
         endereco = findViewById(R.id.textViewEnderecoCliente);
         contato = findViewById(R.id.textViewContatoCliente);
@@ -67,6 +69,9 @@ public class GeraChamadoActivity extends AppCompatActivity {
         horaInicial = findViewById(R.id.textViewHoraInicial);
         horaFinal = findViewById(R.id.textViewHoraFinal);
         dataVencimento = findViewById(R.id.textViewDataVencimento);
+        numeroMonitores = findViewById(R.id.textViewNumeroMonitores);
+        valorTransporte = findViewById(R.id.textViewValorTransporte);
+        desconto = findViewById(R.id.textViewDesconto);
         valorTotal = findViewById(R.id.textViewValorTotal);
         buttonGeraPDF = findViewById(R.id.btnGeraPDF);
 
@@ -81,6 +86,9 @@ public class GeraChamadoActivity extends AppCompatActivity {
             horaInicial.setText(chamadoAtual.getHoraInicio());
             horaFinal.setText(chamadoAtual.getHoraFim());
             dataVencimento.setText(chamadoAtual.getDataVencimento());
+            numeroMonitores.setText(chamadoAtual.getNumeroMonitores());
+            valorTransporte.setText(chamadoAtual.getValorTransporte().toString());
+            desconto.setText(chamadoAtual.getDesconto().toString());
             valorTotal.setText(chamadoAtual.getValorTotal().toString());
             carregarBrinquedoPDF();
         }
@@ -236,34 +244,37 @@ public class GeraChamadoActivity extends AppCompatActivity {
         canvas.drawLine(20, 575, 575, 575, corPreto);
 
         //TRANSPORTE
-        canvas.drawText("TRANSPORTE", 40, 595, tituloEvento);
+        canvas.drawText("TRANSPORTE", 30, 595, tituloEvento);
 
         //(linha vertical) TRANSPORTE |
-        canvas.drawLine(140, 575, 140, 605, corPreto);
+        canvas.drawLine(125, 575, 125, 605, corPreto);
 
-        //TRANSPORTE | R$ 60
-        canvas.drawText("R$ 60", 150, 595, tituloEventoVermelho);
+        //TRANSPORTE | R$ 0.00
+        canvas.drawText("R$ " + chamadoAtual.getValorTransporte(), 140, 595, tituloEventoVermelho);
 
-        //(linha vertical) TRANSPORTE | R$ 60 |
-        canvas.drawLine(190, 575, 190, 605, corPreto);
+        //(linha vertical) TRANSPORTE | R$ 0.00 |
+        canvas.drawLine(205, 575, 205, 605, corPreto);
 
-        //TRANSPORTE | R$ 60 | DESCONTO
-        canvas.drawText("DESCONTO", 200, 595, tituloEvento);
+        //TRANSPORTE | R$ 0.00 | DESCONTO
+        canvas.drawText("DESCONTO", 215, 595, tituloEvento);
 
-        //(linha vertical) TRANSPORTE | R$ 60 | DESCONTO |
-        canvas.drawLine(280, 575, 280, 605, corPreto);
+        //(linha vertical) TRANSPORTE | R$ 0.00 | DESCONTO |
+        canvas.drawLine(290, 575, 290, 605, corPreto);
 
-        //(linha vertical) TRANSPORTE | R$ 60 | DESCONTO |      |
-        canvas.drawLine(350, 575, 350, 605, corPreto);
+        //TRANSPORTE | R$ 0.00 | DESCONTO | R$ 0.00
+        canvas.drawText("R$ " + chamadoAtual.getDesconto(), 310, 595, tituloEventoVermelho);
 
-        //TRANSPORTE | R$ 60 | DESCONTO |      | VALOR TOTAL
-        canvas.drawText("VALOR TOTAL", 360, 595, tituloEvento);
+        //(linha vertical) TRANSPORTE | R$ 0.00 | DESCONTO |      |
+        canvas.drawLine(375, 575, 375, 605, corPreto);
 
-        //(linha vertical) TRANSPORTE | R$ 60 | DESCONTO |      | VALOR TOTAL |
-        canvas.drawLine(450, 575, 450, 605, corPreto);
+        //TRANSPORTE | R$ 0.00 | DESCONTO |      | VALOR TOTAL
+        canvas.drawText("VALOR TOTAL", 390, 595, tituloEvento);
 
-        //TRANSPORTE | R$ 60 | DESCONTO |      | VALOR TOTAL | R$ 00.00
-        canvas.drawText("R$ " + somaTotal, 485, 595, tituloEventoVermelho);
+        //(linha vertical) TRANSPORTE | R$ 0.00 | DESCONTO |      | VALOR TOTAL |
+        canvas.drawLine(485, 575, 485, 605, corPreto);
+
+        //TRANSPORTE | R$ 0.00 | DESCONTO |      | VALOR TOTAL | R$ 0.00
+        canvas.drawText("R$ " + somaTotal, 505, 595, tituloEventoVermelho);
 
         //(linha horizontal)
         canvas.drawLine(20, 605, 575, 605, corPreto);
@@ -289,20 +300,30 @@ public class GeraChamadoActivity extends AppCompatActivity {
         //(linha vertical) MONITOR |
         canvas.drawLine(140, 765, 140, 790, corPreto);
 
-        //MONITOR |  1
-        canvas.drawText("1", 210, 780, tituloEventoVermelho);
+        //MONITOR |  0
+        canvas.drawText(chamadoAtual.getNumeroMonitores(), 210, 780, tituloEventoVermelho);
 
-        //(linha vertical) MONITOR |   1   |
+        //(linha vertical) MONITOR |   0   |
         canvas.drawLine(280, 765, 280, 790, corPreto);
 
-        // MONITOR |   1   |   VALOR LOCAÇÃO
+        // MONITOR |   0   |   VALOR LOCAÇÃO
         canvas.drawText("VALOR LOCAÇÃO", 320, 780, tituloEvento);
 
-        //(linha vertical) MONITOR |   1   |  VALOR LOCAÇÃO  |
+        //(linha vertical) MONITOR |   0   |  VALOR LOCAÇÃO  |
         canvas.drawLine(450, 765, 450, 790, corPreto);
 
-        //MONITOR |   1   |  VALOR LOCAÇÃO  |  R$360
-        canvas.drawText("R$360", 490, 780, tituloEventoVermelho);
+        //MONITOR |   1   |  VALOR LOCAÇÃO  |  R$0.00
+        double transporte = 0;
+        double valorTotal = 0;
+        double desconto = 0;
+        double valorLocação = 0;
+
+        transporte = chamadoAtual.getValorTransporte();
+        valorTotal = chamadoAtual.getValorTotal();
+        desconto = chamadoAtual.getDesconto();
+        valorLocação = (transporte + valorTotal) - desconto;
+
+        canvas.drawText("R$ " + valorLocação, 490, 780, tituloEventoVermelho);
 
         //(linha horizontal)
         canvas.drawLine(20, 790, 575, 790, corPreto);

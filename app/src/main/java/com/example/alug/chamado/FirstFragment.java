@@ -35,6 +35,12 @@ private FragmentFirstBinding binding;
                 String textHoraInicial = binding.editTextHoraInicio.getText().toString();
                 String textHoraFinal = binding.editTextHoraFinal.getText().toString();
                 String textDataVencimento = binding.editTextDataVencimento.getText().toString();
+                String textNumeroMonitores = binding.editTextMonitores.getText().toString();
+                String textValorTransporte = binding.editTextValorTransporte.getText().toString();
+                String textDesconto = binding.editTextDesconto.getText().toString();
+                if (textDesconto.isEmpty()){
+                    textDesconto = "0";
+                }
 
                 bundle.putString("nomeCliente", textNomeCliente);
                 bundle.putString("endereco", textEndereco);
@@ -43,6 +49,9 @@ private FragmentFirstBinding binding;
                 bundle.putString("horaInicial", textHoraInicial);
                 bundle.putString("horaFinal", textHoraFinal);
                 bundle.putString("dataVencimento", textDataVencimento);
+                bundle.putString("numeroMonitores", textNumeroMonitores);
+                bundle.putString("valorTransporte", textValorTransporte);
+                bundle.putString("desconto", textDesconto);
 
                 NavHostFragment.findNavController(FirstFragment.this).navigate(R.id.action_FirstFragment_to_SecondFragment, bundle);
             }
