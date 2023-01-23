@@ -15,7 +15,8 @@
         android:layout_marginEnd="8dp"
         android:padding="5dp"
         android:text="Brinquedo"
-        android:textSize="20sp"
+        android:textAlignment="center"
+        android:textSize="24sp"
         android:textStyle="bold"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
@@ -25,29 +26,34 @@
         android:id="@+id/textCifrao"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_marginTop="12dp"
-        android:layout_marginBottom="8dp"
-        android:padding="5dp"
+        android:layout_marginStart="160dp"
+        android:layout_marginTop="4dp"
         android:text="R$"
-        android:textSize="16sp"
+        android:textSize="20sp"
         android:textStyle="bold"
-        app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintStart_toStartOf="@+id/textNomeBrinquedo"
-        app:layout_constraintTop_toBottomOf="@+id/textNomeBrinquedo"
-        app:layout_constraintVertical_bias="0.0" />
+        app:layout_constraintTop_toBottomOf="@+id/textNomeBrinquedo" />
 
     <TextView
         android:id="@+id/textPrecoBrinquedo"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_marginStart="4dp"
-        android:padding="5dp"
         android:text="00,00"
         android:textColor="@color/teal_700"
-        android:textSize="16sp"
+        android:textSize="20sp"
         android:textStyle="bold"
         app:layout_constraintBottom_toBottomOf="@+id/textCifrao"
         app:layout_constraintStart_toEndOf="@+id/textCifrao"
         app:layout_constraintTop_toTopOf="@+id/textCifrao" />
+
+    <include
+        layout="@layout/divisor"
+        android:layout_width="0dp"
+        android:layout_height="5dp"
+        android:layout_marginTop="15dp"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/textPrecoBrinquedo" />
 
 </androidx.constraintlayout.widget.ConstraintLayout>

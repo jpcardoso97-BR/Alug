@@ -1,5 +1,5 @@
 <resources>
-    <string name="app_name">Alug</string>
+    <string name="app_name">Loque</string>
     <string name="navigation_drawer_open">Open navigation drawer</string>
     <string name="navigation_drawer_close">Close navigation drawer</string>
     <string name="nav_header_title">Android Studio</string>
@@ -12,8 +12,8 @@
     <string name="menu_adicionar_brinquedo">Adicionar Brinquedo</string>
     <string name="title_activity_adicionar_chamado">AdicionarChamadoActivity</string>
     <!-- Strings used for fragments for navigation -->
-    <string name="first_fragment_label">First Fragment</string>
-    <string name="second_fragment_label">Second Fragment</string>
+    <string name="first_fragment_label">Dados do evento</string>
+    <string name="second_fragment_label">Lista de brinquedos</string>
     <string name="next">Proximo</string>
     <string name="previous">Voltar</string>
 

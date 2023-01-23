@@ -7,10 +7,16 @@ import androidx.recyclerview.widget.RecyclerView;
 
 import android.Manifest;
 import android.annotation.SuppressLint;
+import android.content.Intent;
+import android.graphics.Bitmap;
 import android.graphics.Canvas;
 import android.graphics.Color;
 import android.graphics.Paint;
+import android.graphics.drawable.BitmapDrawable;
+import android.graphics.drawable.Drawable;
 import android.graphics.pdf.PdfDocument;
+import android.media.Image;
+import android.net.Uri;
 import android.os.Bundle;
 import android.view.View;
 import android.widget.Button;
@@ -23,6 +29,7 @@ import com.example.alug.helperItemChamado.ItemChamadoDAO;
 import com.example.alug.model.Chamado;
 import com.example.alug.model.ItemChamado;
 
+import java.io.ByteArrayOutputStream;
 import java.io.File;
 import java.io.FileOutputStream;
 import java.io.IOException;
@@ -46,7 +53,8 @@ public class GeraChamadoActivity extends AppCompatActivity {
     private TextView numeroMonitores;
     private TextView valorTransporte;
     private TextView desconto;
-    private Button buttonGeraPDF;
+    private Button buttonGeraOrcamento;
+    private Button buttonGeraContrato;
     private Chamado chamadoAtual;
     private ItemChamado brinquedoAtual;
 
@@ -73,7 +81,8 @@ public class GeraChamadoActivity extends AppCompatActivity {
         valorTransporte = findViewById(R.id.textViewValorTransporte);
         desconto = findViewById(R.id.textViewDesconto);
         valorTotal = findViewById(R.id.textViewValorTotal);
-        buttonGeraPDF = findViewById(R.id.btnGeraPDF);
+        buttonGeraOrcamento = findViewById(R.id.btnGeraOrcamento);
+        buttonGeraContrato = findViewById(R.id.btnGeraContrato);
 
         chamadoAtual = (Chamado) getIntent().getSerializableExtra("chamadoSelecionado");
 
@@ -102,10 +111,17 @@ public class GeraChamadoActivity extends AppCompatActivity {
         Util.validate(this,17, permissoes);
 
 
-        buttonGeraPDF.setOnClickListener(new View.OnClickListener() {
+        buttonGeraOrcamento.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
-                geraPDF();
+                geraOrcamento();
+            }
+        });
+
+        buttonGeraContrato.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                geraContrato();
             }
         });
     }
@@ -126,7 +142,7 @@ public class GeraChamadoActivity extends AppCompatActivity {
         recyclerView.setAdapter(brinquedoPDFAdapter);
     }
 
-    public void geraPDF(){
+    public void geraOrcamento(){
         //Criar documento para gerar PDF
         PdfDocument pdfDocument = new PdfDocument();
 
@@ -167,6 +183,9 @@ public class GeraChamadoActivity extends AppCompatActivity {
         canvas.drawLine(20, 20, 20, 822, corPreto);
         canvas.drawLine(20, 822, 575, 822, corPreto);
         canvas.drawLine(575, 20, 575, 822, corPreto);
+
+        //Imagem
+
 
         //Titulos Iniciais
         canvas.drawText("ORÇAMENTO DE LOCAÇÃO DE BRINQUEDOS", 297, 35, titulo1);
@@ -342,8 +361,9 @@ public class GeraChamadoActivity extends AppCompatActivity {
         pdfDocument.finishPage(novaPagina);
 
         //Selecionar diretorio para o PDF
-        @SuppressLint("SdCardPath") String targetPDF = "/sdcard/Download/" + chamadoAtual.getNomeCliente() + "- AlugMais.pdf";
+        @SuppressLint("SdCardPath") String targetPDF = "/sdcard/Download/" + chamadoAtual.getNomeCliente() + "- Orçamento.pdf";
         File filePath = new File(targetPDF);
+
 
         try{
             pdfDocument.writeTo(new FileOutputStream(filePath));
@@ -356,4 +376,144 @@ public class GeraChamadoActivity extends AppCompatActivity {
         pdfDocument.close();
     }
 
+    public void geraContrato(){
+
+        //Criar documento para gerar PDF
+        PdfDocument pdfDocument = new PdfDocument();
+
+        //Especifica detalhes da pagina
+        PdfDocument.PageInfo detalhesDaPagina = new PdfDocument.PageInfo.Builder(595, 842, 1).create();
+
+        //Cria a pagina
+        PdfDocument.Page novaPagina = pdfDocument.startPage(detalhesDaPagina);
+
+        //Formatações
+        Paint titulo1 = new Paint();
+        titulo1.setTextAlign(Paint.Align.CENTER);
+        titulo1.setTextSize(13);
+
+        Paint corPreto = new Paint();
+        corPreto.setColor(Color.BLACK);
+
+        Paint titulo2 = new Paint();
+        titulo2.setStyle(Paint.Style.FILL_AND_STROKE);
+        titulo2.setTextSize(15);
+
+        Paint tituloEvento = new Paint();
+        tituloEvento.setTextSize(13);
+        tituloEvento.setStyle(Paint.Style.FILL_AND_STROKE);
+
+        Paint tituloEventoVermelho = new Paint();
+        tituloEventoVermelho.setTextSize(13);
+        tituloEventoVermelho.setStyle(Paint.Style.FILL_AND_STROKE);
+        tituloEventoVermelho.setColor(Color.RED);
+
+        Paint dadosBrink = new Paint();
+        dadosBrink.setTextSize(10);
+
+
+
+        Canvas canvas = novaPagina.getCanvas();
+
+        //Título
+        canvas.drawText("Contrato de Locação de Brinquedos", 250, 35, titulo2);
+
+        //Dados brink
+        canvas.drawText("CNPJ: 25.331.843/0001-00", 250, 55, dadosBrink);
+        canvas.drawText("localizado no endereço: Rua do Una n°246 – Telegrafo Sem fio", 250, 75, dadosBrink);
+        canvas.drawText("E-mail: brinkpaidegua@gmail.com / Site: www.brinkpaidegua.com", 250, 95, dadosBrink);
+        canvas.drawText("Instagram: @brinkpaidegua / Fanpage: BRINK PaiD'égua", 250, 115, dadosBrink);
+
+        //Dados cliente
+        canvas.drawText("Locatário: ", 250, 140, tituloEvento);
+        canvas.drawText(chamadoAtual.getNomeCliente(), 310, 140, corPreto);
+
+        canvas.drawText("Telefone Contato: ", 250, 160, tituloEvento);
+        canvas.drawText(chamadoAtual.getTelefone(), 355, 160, corPreto);
+
+        canvas.drawText("Endereço: ", 250, 180, tituloEvento);
+        canvas.drawText(chamadoAtual.getEndereco(), 310, 180, corPreto);
+        canvas.drawLine(20, 225, 575, 225, corPreto);
+
+
+        canvas.drawLine(20, 225, 20, 285, corPreto);
+        canvas.drawText("PEDIDO", 50, 247, tituloEvento);
+        canvas.drawText(chamadoAtual.getId().toString(), 65, 275, corPreto);
+        canvas.drawLine(125, 225, 125, 285, corPreto);
+
+        canvas.drawText("DATA DO EVENTO", 155, 247, tituloEvento);
+        canvas.drawText(chamadoAtual.getData(), 175, 275, corPreto);
+        canvas.drawLine(290, 225, 290, 285, corPreto);
+
+        canvas.drawText("INÍCIO", 345, 247, tituloEvento);
+        canvas.drawText(chamadoAtual.getHoraInicio() + "h", 345, 275, corPreto);
+        canvas.drawLine(435, 225, 435, 285, corPreto);
+
+        canvas.drawText("TERMINO", 480, 247, tituloEvento);
+        canvas.drawText(chamadoAtual.getHoraFim() + "h", 490, 275, corPreto);
+        canvas.drawLine(20, 255, 575, 255, corPreto);
+        canvas.drawLine(575, 225, 575, 285, corPreto);
+        canvas.drawLine(20, 285, 575, 285, corPreto);
+
+        //Dados brinquedos
+        canvas.drawText("OBJETIVO DO CONTRATO:", 50, 310, tituloEvento);
+        canvas.drawLine(20, 320, 575, 320, corPreto);
+
+        //Lista de brinquedos
+        int n = 0;
+        int y = 335;
+        int y2 = 335;
+        int bordaY = 320;
+
+        while (listaBrinquedoPDF.size() > n){
+            brinquedoAtual = listaBrinquedoPDF.get(n);
+            if (n <= 3){
+                canvas.drawText(String.valueOf(brinquedoAtual.getNomeBrinquedo()), 75, y, corPreto);
+                canvas.drawText(String.valueOf(brinquedoAtual.getQtdBrinquedo()) + " - ", 55, y, corPreto);
+                y = y + 5;
+                bordaY = bordaY + 5;
+                canvas.drawLine(20, 320, 20, y, corPreto);
+                canvas.drawLine(575, 320, 575, y, corPreto);
+                canvas.drawLine(20, y, 575, y, corPreto);
+                y = y + 15;
+                bordaY = bordaY + 15;
+                n = n + 1;
+            }
+            brinquedoAtual = listaBrinquedoPDF.get(n);
+            if (n > 3){
+                canvas.drawText(String.valueOf(brinquedoAtual.getNomeBrinquedo()), 350, y2, corPreto);
+                canvas.drawText(String.valueOf(brinquedoAtual.getQtdBrinquedo()) + " - ", 330, y2, corPreto);
+                y2 = y2 + 20;
+                n = n + 1;
+            }
+        }
+
+
+
+        //Finaliza pagina
+        pdfDocument.finishPage(novaPagina);
+
+
+        //Cria a pagina 2
+        PdfDocument.Page novaPagina2 = pdfDocument.startPage(detalhesDaPagina);
+
+
+
+        pdfDocument.finishPage(novaPagina2);
+
+        //Selecionar diretorio para o PDF
+       @SuppressLint("SdCardPath") String targetPDF = "/sdcard/Download/" + chamadoAtual.getNomeCliente() + "- Contrato.pdf";
+        File filePath = new File(targetPDF);
+
+        try{
+            pdfDocument.writeTo(new FileOutputStream(filePath));
+            Toast.makeText(this,"PDF gerado com sucesso!", Toast.LENGTH_LONG).show();
+        } catch (IOException e) {
+            e.printStackTrace();
+            Toast.makeText(this,"Falha ao gerar o PDF", Toast.LENGTH_LONG).show();
+        }
+
+        pdfDocument.close();
+
+    }
 }

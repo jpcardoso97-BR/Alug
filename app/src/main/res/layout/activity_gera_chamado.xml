@@ -10,14 +10,14 @@
     tools:context=".ui.chamado.GeraChamadoActivity">
 
     <Button
-        android:id="@+id/btnGeraPDF"
+        android:id="@+id/btnGeraOrcamento"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_marginBottom="30dp"
+        android:layout_marginStart="52dp"
+        android:layout_marginBottom="28dp"
         android:backgroundTint="#CA4343"
-        android:text="Gerar PDF"
+        android:text="Orçamento"
         app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent" />
 
     <androidx.recyclerview.widget.RecyclerView
@@ -25,7 +25,7 @@
         android:layout_width="389dp"
         android:layout_height="233dp"
         android:layout_marginBottom="10dp"
-        app:layout_constraintBottom_toTopOf="@+id/btnGeraPDF"
+        app:layout_constraintBottom_toTopOf="@+id/btnGeraOrcamento"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintHorizontal_bias="0.473"
         app:layout_constraintStart_toStartOf="parent" />
@@ -33,13 +33,14 @@
     <ScrollView
         android:id="@+id/scrollView2"
         android:layout_width="0dp"
-        android:layout_height="0dp"
+        android:layout_height="398dp"
         android:layout_marginBottom="75dp"
         app:layout_constraintBottom_toTopOf="@+id/recyclerViewPDF"
         app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintHorizontal_bias="0.526"
+        app:layout_constraintHorizontal_bias="0.47"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintVertical_bias="0.323"
         tools:ignore="SpeakableTextPresentCheck">
 
         <LinearLayout
@@ -290,5 +291,29 @@
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toEndOf="@+id/textView27"
         app:layout_constraintTop_toTopOf="@+id/textView27" />
+
+    <Button
+        android:id="@+id/btnGeraContrato"
+        android:layout_width="130dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="24dp"
+        android:backgroundTint="#03A9F4"
+        android:text="Contrato"
+        app:iconTint="#03A9F4"
+        app:layout_constraintBottom_toBottomOf="@+id/btnGeraOrcamento"
+        app:layout_constraintStart_toEndOf="@+id/btnGeraOrcamento"
+        app:layout_constraintTop_toTopOf="@+id/btnGeraOrcamento" />
+
+    <include
+        layout="@layout/divisor"
+        android:layout_width="0dp"
+        android:layout_height="13dp"
+        android:layout_marginTop="20dp"
+        app:layout_constraintBottom_toTopOf="@+id/recyclerViewPDF"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintHorizontal_bias="0.6"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/scrollView2"
+        app:layout_constraintVertical_bias="0.0" />
 
 </androidx.constraintlayout.widget.ConstraintLayout>
