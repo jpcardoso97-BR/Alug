@@ -106,7 +106,7 @@ public class SecondFragment extends Fragment {
 
                         listaItemChamado.add(itemChamado);
                         
-                        valorTotal = itemChamado.getPrecoBrinquedo() + (valorTotal * quantidade);
+                        valorTotal = valorTotal + (itemChamado.getPrecoBrinquedo() * quantidade);
                        /* valorTotal = Double.valueOf(valorTotal + textValorTransporte);
                         if (textDesconto != null){
                             valorTotal = Double.valueOf(valorTotal + textDesconto);

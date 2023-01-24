@@ -340,7 +340,7 @@ public class GeraChamadoActivity extends AppCompatActivity {
         transporte = chamadoAtual.getValorTransporte();
         valorTotal = chamadoAtual.getValorTotal();
         desconto = chamadoAtual.getDesconto();
-        valorLocação = (transporte + valorTotal) - desconto;
+        valorLocação = (transporte + somaTotal) - desconto;
 
         canvas.drawText("R$ " + valorLocação, 490, 780, tituloEventoVermelho);
 
@@ -389,8 +389,8 @@ public class GeraChamadoActivity extends AppCompatActivity {
 
         //Formatações
         Paint titulo1 = new Paint();
-        titulo1.setTextAlign(Paint.Align.CENTER);
-        titulo1.setTextSize(13);
+        titulo1.setTextSize(10);
+        titulo1.setStyle(Paint.Style.FILL_AND_STROKE);
 
         Paint corPreto = new Paint();
         corPreto.setColor(Color.BLACK);
@@ -410,6 +410,10 @@ public class GeraChamadoActivity extends AppCompatActivity {
 
         Paint dadosBrink = new Paint();
         dadosBrink.setTextSize(10);
+
+        Paint dadosBrinkVermelho = new Paint();
+        dadosBrinkVermelho.setTextSize(10);
+        dadosBrinkVermelho.setColor(Color.RED);
 
 
 
@@ -456,7 +460,7 @@ public class GeraChamadoActivity extends AppCompatActivity {
         canvas.drawLine(20, 285, 575, 285, corPreto);
 
         //Dados brinquedos
-        canvas.drawText("OBJETIVO DO CONTRATO:", 50, 310, tituloEvento);
+        canvas.drawText("OBJETIVO DO CONTRATO:", 20, 310, tituloEvento);
         canvas.drawLine(20, 320, 575, 320, corPreto);
 
         //Lista de brinquedos
@@ -467,26 +471,67 @@ public class GeraChamadoActivity extends AppCompatActivity {
 
         while (listaBrinquedoPDF.size() > n){
             brinquedoAtual = listaBrinquedoPDF.get(n);
+
             if (n <= 3){
                 canvas.drawText(String.valueOf(brinquedoAtual.getNomeBrinquedo()), 75, y, corPreto);
                 canvas.drawText(String.valueOf(brinquedoAtual.getQtdBrinquedo()) + " - ", 55, y, corPreto);
                 y = y + 5;
                 bordaY = bordaY + 5;
+                //borda esquerda
                 canvas.drawLine(20, 320, 20, y, corPreto);
+                //borda direita
                 canvas.drawLine(575, 320, 575, y, corPreto);
+                //borda de baixo
                 canvas.drawLine(20, y, 575, y, corPreto);
                 y = y + 15;
                 bordaY = bordaY + 15;
                 n = n + 1;
             }
-            brinquedoAtual = listaBrinquedoPDF.get(n);
+
             if (n > 3){
+                brinquedoAtual = listaBrinquedoPDF.get(n);
                 canvas.drawText(String.valueOf(brinquedoAtual.getNomeBrinquedo()), 350, y2, corPreto);
                 canvas.drawText(String.valueOf(brinquedoAtual.getQtdBrinquedo()) + " - ", 330, y2, corPreto);
                 y2 = y2 + 20;
                 n = n + 1;
             }
         }
+
+        //borda de baixo
+        //canvas.drawLine(20, 400, 575, 400, corPreto);
+
+        canvas.drawText("DO USO", 20, 430, tituloEvento);
+        canvas.drawText("O presente contrato tem como OBJETIVO a locação dos itens(s) descritos acima, de propriedade do LOCADOR. Cláusula1ª.", 20, 445, dadosBrink);
+        canvas.drawText("Os Brinquedos, objeto deste contrato, ser o utilizados para um evento que o LOCATÁRIO está organizando, não podendo", 20, 455, dadosBrink);
+        canvas.drawText("ser sub locado.", 20, 465, dadosBrink);
+        canvas.drawText("Parágrafo único: durante o evento os brinquedos deverão ser acompanhados de monitores contratados pelo locador,", 20, 475, dadosBrink);
+        canvas.drawText("com o objetivo de informar as crianças o uso adquado dos brinquedos", 20, 485, dadosBrink);
+        canvas.drawText("Caso seja locado sem monitor para o brinquedo específico o locatário fica responsável por qualquer dano ocorrido ao(s)", 20, 495, dadosBrink);
+        canvas.drawText("brinquedo(s) locado(s) bem como danos físicos a quaisquer usuários do(s) mesmo(s). (verCláusula 9ª)", 20, 505, dadosBrink);
+
+        canvas.drawText("VALOR DO ALUGUEL:", 20, 525, tituloEvento);
+        canvas.drawText("Cláusula2ª. O LOCATÁRIO pagará pelo aluguel do objeto o Valor Total R$ 700,00", 20, 540, dadosBrink);
+        canvas.drawText("Cláusula3ª.O aluguel deverá ser pago 50% no ato do contrato. Valor da 1° entrada R$ 400,00, foi realizado com transferência,", 20, 550, dadosBrink);
+        canvas.drawText("PIX ou cartão no dia 5/1/2023", 20, 560, dadosBrink);
+        canvas.drawText("e o saldo restante no momento da instalação dos brinquedos (R$ 300) no local onde será", 155, 560, dadosBrinkVermelho);
+        canvas.drawText("realizado o evento.", 20, 570, dadosBrinkVermelho);
+
+        canvas.drawText("Nome: Michel W Monteiro Rabel", 20, 590, titulo1);
+        canvas.drawText("PIX:", 20, 605, titulo1);
+        canvas.drawText("- 31988202272 (CPF)", 20, 620, titulo1);
+        canvas.drawText("- 25.331.843/0001-00 ( CNPJ)", 20, 635, titulo1);
+        canvas.drawText("- (91)98132-8797 (CEL)", 20, 650, titulo1);
+        canvas.drawText("- michelwmr@hotmail.com (EMAIL)", 20, 665, titulo1);
+
+        canvas.drawText("Nome: Michel W.Monteiro Rabelo", 20, 690, titulo1);
+        canvas.drawText("Banco: 290- PagSeguto Internet S.A", 20, 705, titulo1);
+        canvas.drawText("Conta: 07647759-5", 20, 720, titulo1);
+        canvas.drawText("Agencia:0001", 20, 735, titulo1);
+
+        canvas.drawText("Nome: Michel W.Monteiro Rabelo", 20, 760, titulo1);
+        canvas.drawText("Banco: 655 Banc9 Votorantim", 20, 775, titulo1);
+        canvas.drawText("Conta: 11748604-3", 20, 790, titulo1);
+        canvas.drawText("Agencia: 0655", 20, 805, titulo1);
 
 
 
