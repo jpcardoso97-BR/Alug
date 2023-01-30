@@ -1,14 +1,18 @@
 package com.example.alug.ui.chamado;
 
 import androidx.appcompat.app.AppCompatActivity;
+import androidx.core.content.FileProvider;
 import androidx.recyclerview.widget.DividerItemDecoration;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
 import android.Manifest;
 import android.annotation.SuppressLint;
+import android.content.ActivityNotFoundException;
+import android.content.ClipData;
 import android.content.Intent;
 import android.graphics.Bitmap;
+import android.graphics.BitmapFactory;
 import android.graphics.Canvas;
 import android.graphics.Color;
 import android.graphics.Paint;
@@ -17,7 +21,9 @@ import android.graphics.drawable.Drawable;
 import android.graphics.pdf.PdfDocument;
 import android.media.Image;
 import android.net.Uri;
+import android.os.Build;
 import android.os.Bundle;
+import android.os.Environment;
 import android.view.View;
 import android.widget.Button;
 import android.widget.TextView;
@@ -33,7 +39,9 @@ import java.io.ByteArrayOutputStream;
 import java.io.File;
 import java.io.FileOutputStream;
 import java.io.IOException;
+import java.text.SimpleDateFormat;
 import java.util.ArrayList;
+import java.util.Date;
 import java.util.List;
 
 public class GeraChamadoActivity extends AppCompatActivity {
@@ -57,7 +65,8 @@ public class GeraChamadoActivity extends AppCompatActivity {
     private Button buttonGeraContrato;
     private Chamado chamadoAtual;
     private ItemChamado brinquedoAtual;
-
+    private Bitmap bitmap, scaleBitmap;
+    private Bitmap bitmap2, scaleBitmap2;
 
 
 
@@ -102,6 +111,12 @@ public class GeraChamadoActivity extends AppCompatActivity {
             carregarBrinquedoPDF();
         }
 
+        bitmap = BitmapFactory.decodeResource(getResources(), R.drawable.imagemlogo);
+        scaleBitmap = Bitmap.createScaledBitmap(bitmap, 200, 200, false);
+
+        bitmap2 = BitmapFactory.decodeResource(getResources(), R.drawable.imagemlogo2);
+        scaleBitmap2 = Bitmap.createScaledBitmap(bitmap2, 270, 150, false);
+
         //Permissão para ler e escrever na memoria
         String permissoes[] = new String[]{
                 Manifest.permission.WRITE_EXTERNAL_STORAGE,
@@ -122,6 +137,12 @@ public class GeraChamadoActivity extends AppCompatActivity {
             @Override
             public void onClick(View view) {
                 geraContrato();
+                    /*File file = new File("/sdcard/Download/" + chamadoAtual.getNomeCliente() + "- Contrato.pdf");
+                    Intent intent = new Intent(Intent.ACTION_VIEW);
+                    Uri uriPdfPath = FileProvider.getUriForFile(getApplicationContext(), getApplicationContext().getPackageName() + ".provider", file);
+                    intent.setDataAndType(uriPdfPath, "application/pdf");
+                    intent = Intent.createChooser(intent, "Selecione um leitor de PDF");
+                    startActivity(intent);*/
             }
         });
     }
@@ -160,6 +181,9 @@ public class GeraChamadoActivity extends AppCompatActivity {
         Paint corPreto = new Paint();
         corPreto.setColor(Color.BLACK);
 
+        Paint corVermelho = new Paint();
+        corVermelho.setColor(Color.RED);
+
         Paint titulo2 = new Paint();
         titulo2.setStyle(Paint.Style.FILL_AND_STROKE);
         titulo2.setTextSize(15);
@@ -184,7 +208,8 @@ public class GeraChamadoActivity extends AppCompatActivity {
         canvas.drawLine(20, 822, 575, 822, corPreto);
         canvas.drawLine(575, 20, 575, 822, corPreto);
 
-        //Imagem
+        //add imagem
+        canvas.drawBitmap(scaleBitmap2, 250, 70, corPreto);
 
 
         //Titulos Iniciais
@@ -211,11 +236,11 @@ public class GeraChamadoActivity extends AppCompatActivity {
         canvas.drawLine(290, 225, 290, 285, corPreto);
 
         canvas.drawText("INÍCIO", 345, 247, tituloEvento);
-        canvas.drawText(chamadoAtual.getHoraInicio() + "h", 345, 275, corPreto);
+        canvas.drawText(chamadoAtual.getHoraInicio() + "h", 345, 275, corVermelho);
         canvas.drawLine(435, 225, 435, 285, corPreto);
 
         canvas.drawText("TERMINO", 480, 247, tituloEvento);
-        canvas.drawText(chamadoAtual.getHoraFim() + "h", 490, 275, corPreto);
+        canvas.drawText(chamadoAtual.getHoraFim() + "h", 490, 275, corVermelho);
         canvas.drawLine(20, 255, 575, 255, corPreto);
 
         canvas.drawText("NOME: " + chamadoAtual.getNomeCliente(), 25, 305, tituloEvento);
@@ -395,6 +420,9 @@ public class GeraChamadoActivity extends AppCompatActivity {
         Paint corPreto = new Paint();
         corPreto.setColor(Color.BLACK);
 
+        Paint corVermelho = new Paint();
+        corVermelho.setColor(Color.RED);
+
         Paint titulo2 = new Paint();
         titulo2.setStyle(Paint.Style.FILL_AND_STROKE);
         titulo2.setTextSize(15);
@@ -418,6 +446,9 @@ public class GeraChamadoActivity extends AppCompatActivity {
 
 
         Canvas canvas = novaPagina.getCanvas();
+
+        //add imagem
+        canvas.drawBitmap(scaleBitmap, 20, 10, corPreto);
 
         //Título
         canvas.drawText("Contrato de Locação de Brinquedos", 250, 35, titulo2);
@@ -450,11 +481,11 @@ public class GeraChamadoActivity extends AppCompatActivity {
         canvas.drawLine(290, 225, 290, 285, corPreto);
 
         canvas.drawText("INÍCIO", 345, 247, tituloEvento);
-        canvas.drawText(chamadoAtual.getHoraInicio() + "h", 345, 275, corPreto);
+        canvas.drawText(chamadoAtual.getHoraInicio() + "h", 345, 275, corVermelho);
         canvas.drawLine(435, 225, 435, 285, corPreto);
 
         canvas.drawText("TERMINO", 480, 247, tituloEvento);
-        canvas.drawText(chamadoAtual.getHoraFim() + "h", 490, 275, corPreto);
+        canvas.drawText(chamadoAtual.getHoraFim() + "h", 490, 275, corVermelho);
         canvas.drawLine(20, 255, 575, 255, corPreto);
         canvas.drawLine(575, 225, 575, 285, corPreto);
         canvas.drawLine(20, 285, 575, 285, corPreto);
@@ -516,7 +547,7 @@ public class GeraChamadoActivity extends AppCompatActivity {
         canvas.drawText("e o saldo restante no momento da instalação dos brinquedos (R$ 300) no local onde será", 155, 560, dadosBrinkVermelho);
         canvas.drawText("realizado o evento.", 20, 570, dadosBrinkVermelho);
 
-        canvas.drawText("Nome: Michel W Monteiro Rabel", 20, 590, titulo1);
+        canvas.drawText("Nome: Michel W Monteiro Rabelo", 20, 590, titulo1);
         canvas.drawText("PIX:", 20, 605, titulo1);
         canvas.drawText("- 31988202272 (CPF)", 20, 620, titulo1);
         canvas.drawText("- 25.331.843/0001-00 ( CNPJ)", 20, 635, titulo1);
@@ -542,7 +573,68 @@ public class GeraChamadoActivity extends AppCompatActivity {
         //Cria a pagina 2
         PdfDocument.Page novaPagina2 = pdfDocument.startPage(detalhesDaPagina);
 
+        canvas = novaPagina2.getCanvas();
 
+        canvas.drawText("DO PRAZO:", 20, 35, tituloEvento);
+        canvas.drawText("Cláusula4ª. A locação do(s) brinquedo(s) vigerá pelo período de 4:00h (4 horas), caso necessite de mais tempo, consultar", 20, 50, dadosBrink);
+        canvas.drawText("a disponibilidade com antecedência e o valor da hora adicional. Devendo o locatário restitui-lo findo o prazo.", 20, 60, dadosBrink);
+
+        canvas.drawText("DESISTENCIA DO ALUGUEL:", 20, 80, tituloEvento);
+        canvas.drawText("Cláusula5ª. A desistência por parte do LOCATARIO implica na perda total do valor pago pela locação do(s)iten(s) acima descrito(s).", 20, 100, dadosBrink);
+        canvas.drawText("Parágrafo único: em caso de mal tempo (chuvas etc...) ou qualquer assunto que prejudique a data combinada, o locatário", 20, 110, dadosBrink);
+        canvas.drawText("terá direito a mudança de data do evento de acordo com disponibilidade na agenda do locador no período de (6 meses)", 20, 120, dadosBrink);
+        canvas.drawText("e ficando ciente que a validade deste contrato termina no dia e horário acima descrito. O locador não devolverá o dinheiro", 20, 130, dadosBrink);
+        canvas.drawText("da entrada para agendar a data combinada.", 20, 140, dadosBrink);
+        canvas.drawText("Cláusula6ª Em caso de mal tempo, problema com transporte, etc..., o contrato de locação de brinquedos pode conter um prazo", 20, 150, dadosBrink);
+        canvas.drawText("de tolerância máxima. Por exemplo, entre 30 e 60 minutos.", 20, 160, dadosBrink);
+
+        canvas.drawText("DA ISENÇÃO SOBRE OS DANOS SOFRIDOS:", 20, 180, tituloEvento);
+        canvas.drawText("Cláusula7ª. O LOCADOR se exime de qualquer responsabilidade sobre acidentes sofridos dentro dos brinquedos, não havendo", 20, 200, dadosBrink);
+        canvas.drawText("obrigação deste em reparar qualquer dano físico ou material sofrido durante o uso dos objetos. O LOCADOR por motivos de", 20, 210, dadosBrink);
+        canvas.drawText("segurança deverá obrigatoriamente receber e concordar com procedimentos de segurança relativos ao brinquedo contratado e", 20, 220, dadosBrink);
+        canvas.drawText("utilizar os produtos locados de⁷forma adequada e tomando os cuidados normais necessários à boa conservação dos mesmos.", 20, 230, dadosBrink);
+        canvas.drawText("8ª O LOCATÁRIO assume a responsabilidade de encontrar um local adequado e não íngremeparao(s)brinquedo(s) locado(s).", 20, 240, dadosBrink);
+        canvas.drawText("Cláusula9ª Caso seja locado sem monitor O LOCATÁRIO deverá verificar o estado do produto no ato da entrega e da devolução,", 20, 250, dadosBrink);
+        canvas.drawText("com assinatura do protocolo de recebimento e reportar qualquer problema identificado na hora do recebimento.", 20, 260, dadosBrink);
+        canvas.drawText("O LOCATÁRIO assume total responsabilidade pelos danos ocorridos no período em que o(s) produto(s) estiver(em) em seu poder,", 20, 270, dadosBrink);
+        canvas.drawText("comprometendo-se a repor o(s) mesmo(s),se ouver: Perda ou inutilização parcial ou total do produto que prejudique o uso. Na", 20, 280, dadosBrink);
+        canvas.drawText("falta do pagamento ou substituição do produto, fica desde já a Brink pai d’égua autorizada a realizar a devida cobrança ao", 20, 290, dadosBrink);
+        canvas.drawText("LOCATÁRIO, bem como tomar todas as medidas judiciais cabíveis, independente de notificação judicial ou extrajudicial, onde o", 20, 300, dadosBrink);
+        canvas.drawText("LOCATÁRIO arcará com todas as despesas judiciais,extrajudiciais, custas, honorários advcatícios e honorários de sucumbências.", 20, 310, dadosBrink);
+
+        canvas.drawText("DA RESCISÃO:", 20, 330, tituloEvento);
+        canvas.drawText("Clausula10ª O descumprimento de qualquer das cláusulas por parte das contratantes ensejará a rescisão deste instrumento e o", 20, 350, dadosBrink);
+        canvas.drawText("devido pagamento de multa, pela parte inadimplente no valor de 50%(CINQUENTAPOR CENTO) do contrato", 20, 360, dadosBrink);
+
+        canvas.drawText("Por estarem assim justos e contratados, firmam o presente instrumento, em duas vias de igual teor, juntamente com", 20, 380, dadosBrink);
+        canvas.drawText("2(duas) testemunhas", 20, 390, dadosBrink);
+
+
+        //recuperar data atual
+        SimpleDateFormat formataData = new SimpleDateFormat("dd/MM/yyyy");
+        Date data = new Date();
+        String dataFormatada = formataData.format(data);
+
+        canvas.drawText("Belém-PA, " + dataFormatada, 20, 700, dadosBrink);
+        canvas.drawText("Michel W.Monteiro Rabelo", 20, 730, dadosBrink);
+        canvas.drawLine(220, 727, 335, 727, corPreto);
+
+        canvas.drawText("LOCADOR", 20, 740, dadosBrink);
+        canvas.drawText("LOCATÁRIO", 250, 740, dadosBrink);
+
+        canvas.drawText("CPF:", 220, 760, dadosBrink);
+        canvas.drawLine(245, 760, 270, 760, corPreto);
+        canvas.drawText(".", 272, 760, dadosBrink);
+        canvas.drawLine(276, 760, 300, 760, corPreto);
+        canvas.drawText(".", 302, 760, dadosBrink);
+        canvas.drawLine(306, 760, 330, 760, corPreto);
+        canvas.drawText("-", 333, 760, dadosBrink);
+        canvas.drawLine(338, 760, 362, 760, corPreto);
+
+        canvas.drawText("DO USO DE IMAGEM", 20, 770, tituloEvento);
+        canvas.drawText("O LOCATÁRIO licencia o uso da imagem (fotos e vídeos) do evento em questão para fins publicitários do LOCADOR.", 20, 790, dadosBrink);
+        canvas.drawText("Obs:", 20, 820, dadosBrink);
+        canvas.drawLine(45, 820, 550, 820, dadosBrink);
 
         pdfDocument.finishPage(novaPagina2);
 
@@ -552,13 +644,23 @@ public class GeraChamadoActivity extends AppCompatActivity {
 
         try{
             pdfDocument.writeTo(new FileOutputStream(filePath));
-            Toast.makeText(this,"PDF gerado com sucesso!", Toast.LENGTH_LONG).show();
+            Toast.makeText(this,"PDF gerado com sucesso!", Toast.LENGTH_SHORT).show();
+
         } catch (IOException e) {
             e.printStackTrace();
             Toast.makeText(this,"Falha ao gerar o PDF", Toast.LENGTH_LONG).show();
         }
-
         pdfDocument.close();
+
+        Intent intent = new Intent(Intent.ACTION_VIEW);
+        intent.setDataAndType(Uri.parse(targetPDF), "application/pdf");
+
+        try {
+            startActivity(intent);
+        } catch (ActivityNotFoundException activityNotFoundException) {
+            Toast.makeText(this,"Não há nenhum leitor de PDF instalado",Toast.LENGTH_LONG).show();
+
+        }
 
     }
 }
