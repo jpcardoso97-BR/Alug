@@ -11,6 +11,7 @@ import androidx.recyclerview.widget.RecyclerView;
 import com.example.alug.R;
 import com.example.alug.model.Chamado;
 
+import java.text.DecimalFormat;
 import java.util.List;
 
 public class ChamadoAdapter extends RecyclerView.Adapter<ChamadoAdapter.MyViewHolder> {
@@ -31,10 +32,11 @@ public class ChamadoAdapter extends RecyclerView.Adapter<ChamadoAdapter.MyViewHo
 
     @Override
     public void onBindViewHolder(@NonNull MyViewHolder holder, int position) {
+        DecimalFormat format = new DecimalFormat("0.#");
         Chamado chamado = listaChamado.get(position);
         holder.nomeChamado.setText(chamado.getNomeCliente());
         holder.dataChamado.setText(chamado.getDataVencimento());
-        holder.precoChamado.setText(chamado.getValorTotal().toString());
+        holder.precoChamado.setText(format.format(chamado.getValorTotal()));
     }
 
 

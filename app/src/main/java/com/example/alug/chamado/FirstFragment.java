@@ -18,6 +18,8 @@ import com.example.alug.R;
 import com.example.alug.databinding.FragmentFirstBinding;
 
 import java.text.DecimalFormat;
+import java.text.ParseException;
+import java.text.SimpleDateFormat;
 
 public class FirstFragment extends Fragment {
 

@@ -277,7 +277,7 @@ public class GeraChamadoActivity extends AppCompatActivity {
             canvas.drawText(String.valueOf(brinquedoAtual.getQtdBrinquedo()), 280, y, corPreto);
             canvas.drawText(String.valueOf(format.format(brinquedoAtual.getPrecoBrinquedo())), 360, y, corPreto);
             resultado = (brinquedoAtual.getPrecoBrinquedo() * brinquedoAtual.getQtdBrinquedo());
-            canvas.drawText(String.valueOf(resultado), 485, y, corPreto);
+            canvas.drawText(format.format(resultado), 485, y, corPreto);
             somaTotal = somaTotal + (brinquedoAtual.getPrecoBrinquedo() * brinquedoAtual.getQtdBrinquedo());
             y = y + 5;
             canvas.drawLine(20, y, 575, y, corPreto);
@@ -295,7 +295,7 @@ public class GeraChamadoActivity extends AppCompatActivity {
         canvas.drawLine(125, 575, 125, 605, corPreto);
 
         //TRANSPORTE | R$ 0.00
-        canvas.drawText("R$ " + chamadoAtual.getValorTransporte(), 140, 595, tituloEventoVermelho);
+        canvas.drawText("R$ " + format.format(chamadoAtual.getValorTransporte()), 140, 595, tituloEventoVermelho);
 
         //(linha vertical) TRANSPORTE | R$ 0.00 |
         canvas.drawLine(205, 575, 205, 605, corPreto);
@@ -307,7 +307,7 @@ public class GeraChamadoActivity extends AppCompatActivity {
         canvas.drawLine(290, 575, 290, 605, corPreto);
 
         //TRANSPORTE | R$ 0.00 | DESCONTO | R$ 0.00
-        canvas.drawText("R$ " + chamadoAtual.getDesconto(), 310, 595, tituloEventoVermelho);
+        canvas.drawText("R$ " + format.format(chamadoAtual.getDesconto()), 310, 595, tituloEventoVermelho);
 
         //(linha vertical) TRANSPORTE | R$ 0.00 | DESCONTO |      |
         canvas.drawLine(375, 575, 375, 605, corPreto);
@@ -319,7 +319,7 @@ public class GeraChamadoActivity extends AppCompatActivity {
         canvas.drawLine(485, 575, 485, 605, corPreto);
 
         //TRANSPORTE | R$ 0.00 | DESCONTO |      | VALOR TOTAL | R$ 0.00
-        canvas.drawText("R$ " + somaTotal, 505, 595, tituloEventoVermelho);
+        canvas.drawText("R$ " + format.format(somaTotal), 505, 595, tituloEventoVermelho);
 
         //(linha horizontal)
         canvas.drawLine(20, 605, 575, 605, corPreto);
@@ -359,16 +359,14 @@ public class GeraChamadoActivity extends AppCompatActivity {
 
         //MONITOR |   1   |  VALOR LOCAÇÃO  |  R$0.00
         double transporte = 0;
-        double valorTotal = 0;
         double desconto = 0;
         double valorLocação = 0;
 
         transporte = chamadoAtual.getValorTransporte();
-        valorTotal = chamadoAtual.getValorTotal();
         desconto = chamadoAtual.getDesconto();
         valorLocação = (transporte + somaTotal) - desconto;
 
-        canvas.drawText("R$ " + valorLocação, 490, 780, tituloEventoVermelho);
+        canvas.drawText("R$ " + format.format(valorLocação), 490, 780, tituloEventoVermelho);
 
         //(linha horizontal)
         canvas.drawLine(20, 790, 575, 790, corPreto);

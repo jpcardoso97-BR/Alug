@@ -11,6 +11,7 @@ import androidx.recyclerview.widget.RecyclerView;
 import com.example.alug.R;
 import com.example.alug.model.ItemChamado;
 
+import java.text.DecimalFormat;
 import java.util.List;
 
 public class BrinquedoPDFAdapter extends RecyclerView.Adapter<BrinquedoPDFAdapter.MyViewHolder> {
@@ -34,9 +35,10 @@ public class BrinquedoPDFAdapter extends RecyclerView.Adapter<BrinquedoPDFAdapte
 
     @Override
     public void onBindViewHolder(@NonNull MyViewHolder holder, int position) {
+        DecimalFormat format = new DecimalFormat("0.#");
         ItemChamado itemPDF = listaBrinquedoPDF.get(position);
         holder.nome.setText(itemPDF.getNomeBrinquedo());
-        holder.valor.setText(itemPDF.getPrecoBrinquedo().toString());
+        holder.valor.setText(format.format(itemPDF.getPrecoBrinquedo()));
         qtdString = String.valueOf(itemPDF.getQtdBrinquedo());
         holder.qtd.setText(qtdString);
     }

@@ -29,7 +29,8 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:hint="Digite o nome do cliente"
-                android:maxLength="40" />
+                android:maxLength="40"
+                android:singleLine="true" />
         </com.google.android.material.textfield.TextInputLayout>
 
         <com.google.android.material.textfield.TextInputLayout
@@ -49,7 +50,8 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:hint="Endereço"
-                android:maxLength="38" />
+                android:maxLength="46"
+                android:singleLine="true" />
         </com.google.android.material.textfield.TextInputLayout>
 
         <com.google.android.material.textfield.TextInputLayout
@@ -90,7 +92,8 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:hint="Complemento"
-                android:maxLength="35" />
+                android:maxLength="40"
+                android:singleLine="true" />
         </com.google.android.material.textfield.TextInputLayout>
 
         <EditText
