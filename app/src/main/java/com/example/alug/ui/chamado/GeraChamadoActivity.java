@@ -39,6 +39,7 @@ import java.io.ByteArrayOutputStream;
 import java.io.File;
 import java.io.FileOutputStream;
 import java.io.IOException;
+import java.text.DecimalFormat;
 import java.text.SimpleDateFormat;
 import java.util.ArrayList;
 import java.util.Date;
@@ -52,6 +53,7 @@ public class GeraChamadoActivity extends AppCompatActivity {
     private int idChamado;
     private TextView nome;
     private TextView endereco;
+    private TextView complemento;
     private TextView contato;
     private TextView dataEvento;
     private TextView horaInicial;
@@ -78,9 +80,11 @@ public class GeraChamadoActivity extends AppCompatActivity {
 
         recyclerView = findViewById(R.id.recyclerViewPDF);
 
+        DecimalFormat format = new DecimalFormat("0.#");
 
         nome = findViewById(R.id.textViewNomePDF);
         endereco = findViewById(R.id.textViewEnderecoCliente);
+        complemento = findViewById(R.id.textViewComplementoCliente);
         contato = findViewById(R.id.textViewContatoCliente);
         dataEvento = findViewById(R.id.textViewDataEvento);
         horaInicial = findViewById(R.id.textViewHoraInicial);
@@ -99,15 +103,16 @@ public class GeraChamadoActivity extends AppCompatActivity {
             idChamado = Math.toIntExact(chamadoAtual.getId());
             nome.setText(chamadoAtual.getNomeCliente());
             endereco.setText(chamadoAtual.getEndereco());
+            complemento.setText(chamadoAtual.getComplemento());
             contato.setText(chamadoAtual.getTelefone());
             dataEvento.setText(chamadoAtual.getData());
             horaInicial.setText(chamadoAtual.getHoraInicio());
             horaFinal.setText(chamadoAtual.getHoraFim());
             dataVencimento.setText(chamadoAtual.getDataVencimento());
             numeroMonitores.setText(chamadoAtual.getNumeroMonitores());
-            valorTransporte.setText(chamadoAtual.getValorTransporte().toString());
-            desconto.setText(chamadoAtual.getDesconto().toString());
-            valorTotal.setText(chamadoAtual.getValorTotal().toString());
+            valorTransporte.setText(format.format(chamadoAtual.getValorTransporte()));
+            desconto.setText(format.format(chamadoAtual.getDesconto()));
+            valorTotal.setText(format.format(chamadoAtual.getValorTotal()));
             carregarBrinquedoPDF();
         }
 
@@ -137,12 +142,6 @@ public class GeraChamadoActivity extends AppCompatActivity {
             @Override
             public void onClick(View view) {
                 geraContrato();
-                    /*File file = new File("/sdcard/Download/" + chamadoAtual.getNomeCliente() + "- Contrato.pdf");
-                    Intent intent = new Intent(Intent.ACTION_VIEW);
-                    Uri uriPdfPath = FileProvider.getUriForFile(getApplicationContext(), getApplicationContext().getPackageName() + ".provider", file);
-                    intent.setDataAndType(uriPdfPath, "application/pdf");
-                    intent = Intent.createChooser(intent, "Selecione um leitor de PDF");
-                    startActivity(intent);*/
             }
         });
     }
@@ -174,6 +173,8 @@ public class GeraChamadoActivity extends AppCompatActivity {
         PdfDocument.Page novaPagina = pdfDocument.startPage(detalhesDaPagina);
 
         //Formatações
+        DecimalFormat format = new DecimalFormat("0.#");
+
         Paint titulo1 = new Paint();
         titulo1.setTextAlign(Paint.Align.CENTER);
         titulo1.setTextSize(13);
@@ -274,7 +275,7 @@ public class GeraChamadoActivity extends AppCompatActivity {
             brinquedoAtual = listaBrinquedoPDF.get(n);
             canvas.drawText(String.valueOf(brinquedoAtual.getNomeBrinquedo()), 55, y, corPreto);
             canvas.drawText(String.valueOf(brinquedoAtual.getQtdBrinquedo()), 280, y, corPreto);
-            canvas.drawText(String.valueOf(brinquedoAtual.getPrecoBrinquedo()), 360, y, corPreto);
+            canvas.drawText(String.valueOf(format.format(brinquedoAtual.getPrecoBrinquedo())), 360, y, corPreto);
             resultado = (brinquedoAtual.getPrecoBrinquedo() * brinquedoAtual.getQtdBrinquedo());
             canvas.drawText(String.valueOf(resultado), 485, y, corPreto);
             somaTotal = somaTotal + (brinquedoAtual.getPrecoBrinquedo() * brinquedoAtual.getQtdBrinquedo());
@@ -399,6 +400,16 @@ public class GeraChamadoActivity extends AppCompatActivity {
         }
 
         pdfDocument.close();
+
+        Intent intent = new Intent(Intent.ACTION_VIEW);
+        intent.setDataAndType(Uri.parse(targetPDF), "application/pdf");
+
+        try {
+            startActivity(intent);
+        } catch (ActivityNotFoundException activityNotFoundException) {
+            Toast.makeText(this,"Não há nenhum leitor de PDF instalado",Toast.LENGTH_LONG).show();
+
+        }
     }
 
     public void geraContrato(){
@@ -470,6 +481,8 @@ public class GeraChamadoActivity extends AppCompatActivity {
         canvas.drawText(chamadoAtual.getEndereco(), 310, 180, corPreto);
         canvas.drawLine(20, 225, 575, 225, corPreto);
 
+        canvas.drawText("Complemento: ", 250, 200, tituloEvento);
+        canvas.drawText(chamadoAtual.getComplemento(), 335, 200, corPreto);
 
         canvas.drawLine(20, 225, 20, 285, corPreto);
         canvas.drawText("PEDIDO", 50, 247, tituloEvento);

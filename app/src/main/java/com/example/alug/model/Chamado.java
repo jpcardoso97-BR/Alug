@@ -7,6 +7,7 @@ public class Chamado implements Serializable {
     private Long id;
     private String nomeCliente;
     private String endereco;
+    private String complemento;
     private String telefone;
     private String data;
     private String horaInicio;
@@ -42,6 +43,14 @@ public class Chamado implements Serializable {
 
     public void setEndereco(String endereco) {
         this.endereco = endereco;
+    }
+
+    public String getComplemento() {
+        return complemento;
+    }
+
+    public void setComplemento(String complemento) {
+        this.complemento = complemento;
     }
 
     public String getTelefone() {

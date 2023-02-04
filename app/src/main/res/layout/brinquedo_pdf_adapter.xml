@@ -8,7 +8,7 @@
     <TextView
         android:id="@+id/textNomePDF"
         android:layout_width="200dp"
-        android:layout_height="wrap_content"
+        android:layout_height="22dp"
         android:layout_marginStart="16dp"
         android:layout_marginTop="16dp"
         android:text="Nome"

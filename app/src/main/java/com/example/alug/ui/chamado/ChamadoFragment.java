@@ -8,15 +8,11 @@ import android.view.View;
 import android.view.ViewGroup;
 import android.widget.AdapterView;
 import android.widget.LinearLayout;
-import android.widget.TextView;
 import android.widget.Toast;
 
-import com.example.alug.adapter.BrinquedoAdapter;
 import com.example.alug.adapter.ChamadoAdapter;
-import com.example.alug.databinding.ContentMainBinding;
 import com.example.alug.databinding.FragmentListaChamadoRecyclerBinding;
 import com.example.alug.helper.ChamadoDAO;
-import com.example.alug.helperBrinquedo.BrinquedoDAO;
 import com.example.alug.helperBrinquedo.RecyclerItemClickListener;
 import com.example.alug.helperItemChamado.ItemChamadoDAO;
 import com.example.alug.model.Chamado;
@@ -25,7 +21,6 @@ import com.example.alug.model.ItemChamado;
 import androidx.annotation.NonNull;
 import androidx.appcompat.app.AlertDialog;
 import androidx.fragment.app.Fragment;
-import androidx.lifecycle.ViewModelProvider;
 import androidx.recyclerview.widget.DividerItemDecoration;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
@@ -38,7 +33,7 @@ public class ChamadoFragment extends Fragment {
 
     private FragmentListaChamadoRecyclerBinding binding;
     private List<Chamado> listaChamado = new ArrayList<>();
-    private List<ItemChamado> lisaItemChamado = new ArrayList<>();
+    private List<ItemChamado> listaItemChamado = new ArrayList<>();
     private ChamadoAdapter chamadoAdapter;
     private Chamado chamadoSelecionado;
     private ItemChamado itemChamadoSelecionado;
@@ -70,7 +65,8 @@ public class ChamadoFragment extends Fragment {
             public void onLongItemClick(View view, int position) {
                 //Apaga chamado
                 chamadoSelecionado = listaChamado.get(position);
-                itemChamadoSelecionado = lisaItemChamado.get(position);
+                int idchamado = Math.toIntExact(chamadoSelecionado.getId());
+
 
                 AlertDialog.Builder dialog = new AlertDialog.Builder(getContext());
 
@@ -85,11 +81,11 @@ public class ChamadoFragment extends Fragment {
                         ItemChamadoDAO itemChamadoDAO = new ItemChamadoDAO(getContext());
 
                         if (chamadoDAO.deletar(chamadoSelecionado)){
-                            itemChamadoDAO.deletar(itemChamadoSelecionado);
+                            itemChamadoDAO.deletar(idchamado);
                             carregarListaChamado();
-                            Toast.makeText(getContext(), "Sucesso ao excluir o brinquedo", Toast.LENGTH_SHORT).show();
+                            Toast.makeText(getContext(), "Sucesso ao excluir o chamado", Toast.LENGTH_SHORT).show();
                         }else{
-                            Toast.makeText(getContext(), "Erro ao excluir o brinquedo", Toast.LENGTH_SHORT).show();
+                            Toast.makeText(getContext(), "Erro ao excluir o chamado", Toast.LENGTH_SHORT).show();
                         }
                     }
                 });
@@ -120,7 +116,7 @@ public class ChamadoFragment extends Fragment {
 
     public void carregarListaItemChamado(){
         ItemChamadoDAO itemChamadoDAO = new ItemChamadoDAO(getContext());
-        lisaItemChamado = itemChamadoDAO.listarItemChamado();
+        listaItemChamado = itemChamadoDAO.listarItemChamado();
     }
 
     @Override

@@ -6,6 +6,6 @@ import java.util.List;
 
 public interface IItemChamadoDAO {
     public Boolean salvar(ItemChamado itemChamado);
-    public Boolean deletar(ItemChamado itemChamado);
+    public Boolean deletar(int idchamado);
     public List<ItemChamado> listarItemChamado();
 }

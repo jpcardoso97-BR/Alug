@@ -4,6 +4,7 @@ import android.content.DialogInterface;
 import android.content.Intent;
 import android.os.Build;
 import android.os.Bundle;
+import android.text.InputType;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
@@ -37,6 +38,7 @@ import com.example.alug.model.ItemChamado;
 
 import java.util.ArrayList;
 import java.util.Collections;
+import java.util.Date;
 import java.util.List;
 
 public class SecondFragment extends Fragment {
@@ -47,6 +49,7 @@ public class SecondFragment extends Fragment {
     private ListaBrinquedoChamadoAdapter listaBrinquedoChamadoAdapter;
     String textNomeCliente;
     String textEndereco;
+    String textComplemento;
     String textContato;
     String textData;
     String textHoraInicial;
@@ -67,6 +70,7 @@ public class SecondFragment extends Fragment {
       bundle = getArguments();
       textNomeCliente = bundle.getString("nomeCliente");
       textEndereco = bundle.getString("endereco");
+      textComplemento = bundle.getString("complemento");
       textContato = bundle.getString("contato");
       textData = bundle.getString("data");
       textHoraInicial = bundle.getString("horaInicial");
@@ -86,6 +90,7 @@ public class SecondFragment extends Fragment {
               builder.setMessage("Digite a quantidade");
 
               EditText editquantidade = new EditText(getContext());
+              editquantidade.setInputType(InputType.TYPE_CLASS_NUMBER);
               editquantidade.setText("1");
 
               builder.setView(editquantidade);
@@ -154,12 +159,13 @@ public class SecondFragment extends Fragment {
                 ItemChamadoDAO itemChamadoDAO = new ItemChamadoDAO(getContext());
 
 
-                if(!textNomeCliente.isEmpty() && !textContato.isEmpty() && !textEndereco.isEmpty() && !textData.isEmpty()
+                if(!textNomeCliente.isEmpty() && !textContato.isEmpty() && !textEndereco.isEmpty() && !textComplemento.isEmpty() && !textData.isEmpty()
                && !textHoraInicial.isEmpty() && !textHoraFinal.isEmpty() && !textDataVencimento.isEmpty() && !textNumeroMonitores.isEmpty() && !textValorTransporte.isEmpty()){
                    Chamado chamado = new Chamado();
                    chamado.setNomeCliente(textNomeCliente);
                    chamado.setTelefone(textContato);
                    chamado.setEndereco(textEndereco);
+                   chamado.setComplemento(textComplemento);
                    chamado.setData(textData);
                    chamado.setHoraInicio(textHoraInicial);
                    chamado.setHoraFim(textHoraFinal);
@@ -169,17 +175,23 @@ public class SecondFragment extends Fragment {
                    chamado.setValorTransporte(Double.valueOf(textValorTransporte));
                    chamado.setDesconto(Double.valueOf(textDesconto));
 
-                   if (chamadoDAO.salvar(chamado)){
-                       Toast.makeText(getContext(),"Sucesso ao salvar chamado", Toast.LENGTH_SHORT).show();
-                       FragmentActivity act = getActivity();
-                       startActivity(new Intent(act, MainActivity.class));
-                   }
+                   if (!listaItemChamado.isEmpty()) {
 
-                    int idChamado = chamadoDAO.getIDChamado();
-                   listaItemChamado.forEach(itemChamado -> {
-                       itemChamado.setIdChamado(idChamado);
-                       itemChamadoDAO.salvar(itemChamado);
-                   });
+                       if (chamadoDAO.salvar(chamado)) {
+                           Toast.makeText(getContext(), "Sucesso ao salvar chamado", Toast.LENGTH_SHORT).show();
+                           FragmentActivity act = getActivity();
+                           startActivity(new Intent(act, MainActivity.class));
+                       }
+
+                       int idChamado = chamadoDAO.getIDChamado();
+                       listaItemChamado.forEach(itemChamado -> {
+                           itemChamado.setIdChamado(idChamado);
+                           itemChamadoDAO.salvar(itemChamado);
+                       });
+
+                   }else{
+                       Toast.makeText(getContext(), "Adicione um brinquedo", Toast.LENGTH_LONG).show();
+                   }
                }
             }
         });

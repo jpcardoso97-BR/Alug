@@ -11,6 +11,7 @@ import com.example.alug.helper.DbHelper;
 import com.example.alug.model.Brinquedo;
 import com.example.alug.model.ItemChamado;
 
+import java.text.DecimalFormat;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -45,10 +46,10 @@ public class ItemChamadoDAO implements IItemChamadoDAO{
     }
 
     @Override
-    public Boolean deletar(ItemChamado itemChamado) {
+    public Boolean deletar(int idchamado) {
 
        try {
-            String [] args = {String.valueOf(itemChamado.getIdChamado())};
+            String [] args = {String.valueOf(idchamado)};
             escreveItemChamado.delete(DbHelper.TABELA_ITEM_CHAMADO, "idChamado=?", args);
             Log.e("INFO", "brinquedo removido com sucesso");
         }catch (Exception e){
@@ -93,6 +94,8 @@ public class ItemChamadoDAO implements IItemChamadoDAO{
     public List<ItemChamado> listarBrinquedoPDF(int idChamado) {
 
         List<ItemChamado> itemChamados = new ArrayList<>();
+
+        DecimalFormat format = new DecimalFormat("0.#");
 
         String sql  = "SELECT * FROM " + DbHelper.TABELA_ITEM_CHAMADO + " WHERE idChamado  = " + idChamado;
         Cursor c = leItemChamado.rawQuery(sql, null);

@@ -24,6 +24,7 @@
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_marginBottom="256dp"
+        android:backgroundTint="#2196F3"
         android:text="Salvar"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
@@ -33,10 +34,11 @@
         android:id="@+id/editTextValor2"
         android:layout_width="50dp"
         android:layout_height="wrap_content"
-        android:layout_marginStart="24dp"
+        android:layout_marginStart="5dp"
         android:ems="10"
         android:hint="R$"
         android:inputType="number"
+        android:maxLength="4"
         android:minHeight="48dp"
         app:layout_constraintBottom_toBottomOf="@+id/textView4"
         app:layout_constraintStart_toEndOf="@+id/textView4"
@@ -59,6 +61,7 @@
             android:id="@+id/textInputNome"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:hint="Digite o nome do brinquedo" />
+            android:hint="Digite o nome do brinquedo"
+            android:maxLength="28" />
     </com.google.android.material.textfield.TextInputLayout>
 </androidx.constraintlayout.widget.ConstraintLayout>

@@ -28,6 +28,7 @@ public class ChamadoDAO implements IChamadoDAO{
         ContentValues cv = new ContentValues();
         cv.put("nome", chamado.getNomeCliente());
         cv.put("endereco", chamado.getEndereco());
+        cv.put("complemento", chamado.getComplemento());
         cv.put("telefone", chamado.getTelefone());
         cv.put("data", chamado.getData());
         cv.put("horaInicio", chamado.getHoraInicio());
@@ -69,6 +70,7 @@ public class ChamadoDAO implements IChamadoDAO{
         ContentValues cv = new ContentValues();
         cv.put("nome", chamado.getNomeCliente());
         cv.put("endereco", chamado.getEndereco());
+        cv.put("complemento", chamado.getComplemento());
         cv.put("telefone", chamado.getTelefone());
         cv.put("data", chamado.getData());
         cv.put("horaInicio", chamado.getHoraInicio());
@@ -118,6 +120,7 @@ public class ChamadoDAO implements IChamadoDAO{
             @SuppressLint("Range") Long id = c.getLong(c.getColumnIndex("id"));
             @SuppressLint("Range") String nomeCliente = c.getString(c.getColumnIndex("nome"));
             @SuppressLint("Range") String endereco = c.getString(c.getColumnIndex("endereco"));
+            @SuppressLint("Range") String complemento = c.getString(c.getColumnIndex("complemento"));
             @SuppressLint("Range") String telefone = c.getString(c.getColumnIndex("telefone"));
             @SuppressLint("Range") String data = c.getString(c.getColumnIndex("data"));
             @SuppressLint("Range") String horaInicio = c.getString(c.getColumnIndex("horaInicio"));
@@ -132,6 +135,7 @@ public class ChamadoDAO implements IChamadoDAO{
             chamado.setId(id);
             chamado.setNomeCliente(nomeCliente);
             chamado.setEndereco(endereco);
+            chamado.setComplemento(complemento);
             chamado.setTelefone(telefone);
             chamado.setData(data);
             chamado.setHoraInicio(horaInicio);

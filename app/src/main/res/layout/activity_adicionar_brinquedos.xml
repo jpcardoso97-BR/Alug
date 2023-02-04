@@ -4,7 +4,7 @@
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:padding="30dp"
+    android:padding="20dp"
     tools:context=".brinquedos.AdicionarBrinquedosActivity">
 
     <com.google.android.material.textfield.TextInputLayout
@@ -22,17 +22,21 @@
         <com.google.android.material.textfield.TextInputEditText
             android:id="@+id/textInputNome"
             android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:hint="              Digite o nome do brinquedo" />
+            android:layout_height="match_parent"
+            android:hint="Digite o nome do brinquedo"
+            android:maxLength="28"
+            android:padding="20dp" />
     </com.google.android.material.textfield.TextInputLayout>
 
     <EditText
         android:id="@+id/editTextValor"
         android:layout_width="50dp"
         android:layout_height="wrap_content"
+        android:layout_marginStart="5dp"
         android:ems="10"
         android:hint="R$"
         android:inputType="number"
+        android:maxLength="4"
         android:minHeight="48dp"
         app:layout_constraintBottom_toBottomOf="@+id/textView3"
         app:layout_constraintStart_toEndOf="@+id/textView3"
@@ -55,10 +59,11 @@
         android:id="@+id/buttonSalvar"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_marginBottom="472dp"
+        android:layout_marginBottom="272dp"
         android:backgroundTint="#03A9F4"
         android:text="Salvar"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintHorizontal_bias="0.481"
         app:layout_constraintStart_toStartOf="parent" />
 </androidx.constraintlayout.widget.ConstraintLayout>

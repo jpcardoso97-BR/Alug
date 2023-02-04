@@ -28,7 +28,8 @@
                 android:id="@+id/editTextNomeCliente"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:hint="Digite o nome do cliente" />
+                android:hint="Digite o nome do cliente"
+                android:maxLength="40" />
         </com.google.android.material.textfield.TextInputLayout>
 
         <com.google.android.material.textfield.TextInputLayout
@@ -47,7 +48,8 @@
                 android:id="@+id/editTextEndereco"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:hint="Endereço" />
+                android:hint="Endereço"
+                android:maxLength="38" />
         </com.google.android.material.textfield.TextInputLayout>
 
         <com.google.android.material.textfield.TextInputLayout
@@ -67,7 +69,28 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:hint="Telefone"
-                android:inputType="number" />
+                android:inputType="phone"
+                android:maxLength="15" />
+        </com.google.android.material.textfield.TextInputLayout>
+
+        <com.google.android.material.textfield.TextInputLayout
+            android:id="@+id/textComplemento"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="1dp"
+            android:layout_marginTop="8dp"
+            android:layout_marginEnd="1dp"
+            app:boxBackgroundColor="@color/white"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/textContato">
+
+            <com.google.android.material.textfield.TextInputEditText
+                android:id="@+id/editTextComplemento"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:hint="Complemento"
+                android:maxLength="35" />
         </com.google.android.material.textfield.TextInputLayout>
 
         <EditText
@@ -78,6 +101,7 @@
             android:ems="10"
             android:hint="/   /"
             android:inputType="date"
+            android:maxLength="10"
             android:minHeight="48dp"
             android:textAlignment="center"
             app:layout_constraintEnd_toEndOf="@+id/textView5"
@@ -92,6 +116,7 @@
             android:ems="10"
             android:hint=":"
             android:inputType="time"
+            android:maxLength="5"
             android:minHeight="48dp"
             android:textAlignment="center"
             app:layout_constraintEnd_toEndOf="@+id/textView6"
@@ -106,6 +131,7 @@
             android:ems="10"
             android:hint=":"
             android:inputType="time"
+            android:maxLength="5"
             android:minHeight="48dp"
             android:textAlignment="center"
             app:layout_constraintEnd_toEndOf="@+id/textView7"
@@ -120,6 +146,7 @@
             android:ems="10"
             android:hint="/   /"
             android:inputType="date"
+            android:maxLength="10"
             android:minHeight="48dp"
             android:textAlignment="center"
             app:layout_constraintEnd_toEndOf="@+id/textView8"
@@ -131,13 +158,13 @@
             android:id="@+id/textView5"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginTop="20dp"
+            android:layout_marginTop="10dp"
             android:text="Data do evento"
             android:textSize="16sp"
             android:textStyle="bold"
             app:layout_constraintEnd_toEndOf="@+id/textContato"
             app:layout_constraintStart_toStartOf="@+id/textContato"
-            app:layout_constraintTop_toBottomOf="@+id/textContato" />
+            app:layout_constraintTop_toBottomOf="@+id/textComplemento" />
 
         <TextView
             android:id="@+id/textView6"
@@ -208,6 +235,7 @@
             android:layout_marginTop="8dp"
             android:ems="10"
             android:inputType="number"
+            android:maxLength="2"
             android:minHeight="48dp"
             android:textAlignment="center"
             app:layout_constraintEnd_toEndOf="@+id/textView2"
@@ -236,6 +264,7 @@
             android:layout_marginTop="8dp"
             android:ems="10"
             android:inputType="number"
+            android:maxLength="5"
             android:minHeight="48dp"
             android:textAlignment="center"
             app:layout_constraintEnd_toEndOf="@+id/textView15"
@@ -263,7 +292,9 @@
             android:layout_height="wrap_content"
             android:layout_marginTop="8dp"
             android:ems="10"
+            android:hint="(Opcional)"
             android:inputType="number"
+            android:maxLength="5"
             android:textAlignment="center"
             app:layout_constraintEnd_toEndOf="@+id/textView19"
             app:layout_constraintHorizontal_bias="0.496"
