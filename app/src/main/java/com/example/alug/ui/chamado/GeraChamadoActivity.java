@@ -24,6 +24,7 @@ import android.net.Uri;
 import android.os.Build;
 import android.os.Bundle;
 import android.os.Environment;
+import android.util.Log;
 import android.view.View;
 import android.widget.Button;
 import android.widget.TextView;
@@ -385,13 +386,13 @@ public class GeraChamadoActivity extends AppCompatActivity {
         pdfDocument.finishPage(novaPagina);
 
         //Selecionar diretorio para o PDF
-        @SuppressLint("SdCardPath") String targetPDF = "/sdcard/Download/" + chamadoAtual.getNomeCliente() + "- Orçamento.pdf";
+        @SuppressLint("SdCardPath") String targetPDF = "/sdcard/Download/" + "ID" +"("+ chamadoAtual.getId() +")"+ " - "+ chamadoAtual.getNomeCliente()+"- Orçamento.pdf";
         File filePath = new File(targetPDF);
 
 
         try{
             pdfDocument.writeTo(new FileOutputStream(filePath));
-            Toast.makeText(this,"PDF gerado com sucesso!", Toast.LENGTH_LONG).show();
+            Toast.makeText(this,"PDF salvo em 'Downloads'", Toast.LENGTH_LONG).show();
         } catch (IOException e) {
             e.printStackTrace();
             Toast.makeText(this,"Falha ao gerar o PDF", Toast.LENGTH_LONG).show();
@@ -650,12 +651,11 @@ public class GeraChamadoActivity extends AppCompatActivity {
         pdfDocument.finishPage(novaPagina2);
 
         //Selecionar diretorio para o PDF
-       @SuppressLint("SdCardPath") String targetPDF = "/sdcard/Download/" + chamadoAtual.getNomeCliente() + "- Contrato.pdf";
+       @SuppressLint("SdCardPath") String targetPDF = "/sdcard/Download/" + "ID" +"("+ chamadoAtual.getId() +")"+ " - "+ chamadoAtual.getNomeCliente()+ "- Contrato.pdf";
         File filePath = new File(targetPDF);
-
         try{
             pdfDocument.writeTo(new FileOutputStream(filePath));
-            Toast.makeText(this,"PDF gerado com sucesso!", Toast.LENGTH_SHORT).show();
+            Toast.makeText(this,"PDF salvo em 'Downloads'", Toast.LENGTH_SHORT).show();
 
         } catch (IOException e) {
             e.printStackTrace();
@@ -663,7 +663,8 @@ public class GeraChamadoActivity extends AppCompatActivity {
         }
         pdfDocument.close();
 
-        Intent intent = new Intent(Intent.ACTION_VIEW);
+        Intent intent = new Intent();
+        intent.setAction(Intent.ACTION_VIEW);
         intent.setDataAndType(Uri.parse(targetPDF), "application/pdf");
 
         try {

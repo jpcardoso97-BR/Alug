@@ -37,6 +37,7 @@ public class ChamadoAdapter extends RecyclerView.Adapter<ChamadoAdapter.MyViewHo
         holder.nomeChamado.setText(chamado.getNomeCliente());
         holder.dataChamado.setText(chamado.getDataVencimento());
         holder.precoChamado.setText(format.format(chamado.getValorTotal()));
+        holder.idChamado.setText(format.format(chamado.getId()));
     }
 
 
@@ -50,6 +51,7 @@ public class ChamadoAdapter extends RecyclerView.Adapter<ChamadoAdapter.MyViewHo
         TextView nomeChamado;
         TextView dataChamado;
         TextView precoChamado;
+        TextView idChamado;
 
 
         public MyViewHolder(@NonNull View itemView) {
@@ -58,6 +60,7 @@ public class ChamadoAdapter extends RecyclerView.Adapter<ChamadoAdapter.MyViewHo
             nomeChamado = itemView.findViewById(R.id.textNomeChamado);
             dataChamado = itemView.findViewById(R.id.textDataChamado);
             precoChamado = itemView.findViewById(R.id.textPrecoChamado);
+            idChamado = itemView.findViewById(R.id.textIdChamado);
 
         }
     }
