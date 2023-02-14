@@ -1,7 +1,7 @@
 package com.example.alug.ui.chamado;
 
+import androidx.annotation.NonNull;
 import androidx.appcompat.app.AppCompatActivity;
-import androidx.core.content.FileProvider;
 import androidx.recyclerview.widget.DividerItemDecoration;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
@@ -9,34 +9,31 @@ import androidx.recyclerview.widget.RecyclerView;
 import android.Manifest;
 import android.annotation.SuppressLint;
 import android.content.ActivityNotFoundException;
-import android.content.ClipData;
 import android.content.Intent;
 import android.graphics.Bitmap;
 import android.graphics.BitmapFactory;
 import android.graphics.Canvas;
 import android.graphics.Color;
 import android.graphics.Paint;
-import android.graphics.drawable.BitmapDrawable;
-import android.graphics.drawable.Drawable;
 import android.graphics.pdf.PdfDocument;
-import android.media.Image;
 import android.net.Uri;
-import android.os.Build;
 import android.os.Bundle;
-import android.os.Environment;
-import android.util.Log;
+import android.view.Menu;
+import android.view.MenuItem;
 import android.view.View;
 import android.widget.Button;
 import android.widget.TextView;
 import android.widget.Toast;
+import androidx.appcompat.widget.Toolbar;
 
 import com.example.alug.R;
 import com.example.alug.adapter.BrinquedoPDFAdapter;
+import com.example.alug.brinquedos.AdicionarBrinquedosActivity;
+import com.example.alug.chamado.EditarChamadoActivity;
 import com.example.alug.helperItemChamado.ItemChamadoDAO;
 import com.example.alug.model.Chamado;
 import com.example.alug.model.ItemChamado;
 
-import java.io.ByteArrayOutputStream;
 import java.io.File;
 import java.io.FileOutputStream;
 import java.io.IOException;
@@ -70,7 +67,7 @@ public class GeraChamadoActivity extends AppCompatActivity {
     private ItemChamado brinquedoAtual;
     private Bitmap bitmap, scaleBitmap;
     private Bitmap bitmap2, scaleBitmap2;
-
+    private Toolbar toolbar;
 
 
     @SuppressLint("MissingInflatedId")
@@ -79,7 +76,12 @@ public class GeraChamadoActivity extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_gera_chamado);
 
+
         recyclerView = findViewById(R.id.recyclerViewPDF);
+
+        toolbar = findViewById(R.id.toolbar2);
+        toolbar.setTitle("Dados do chamado");
+        setSupportActionBar(toolbar);
 
         DecimalFormat format = new DecimalFormat("0.#");
 
@@ -99,6 +101,7 @@ public class GeraChamadoActivity extends AppCompatActivity {
         buttonGeraContrato = findViewById(R.id.btnGeraContrato);
 
         chamadoAtual = (Chamado) getIntent().getSerializableExtra("chamadoSelecionado");
+        //chamadoAtual = (Chamado) getIntent().getSerializableExtra("chamadoAtualizado");
 
         if (chamadoAtual != null){
             idChamado = Math.toIntExact(chamadoAtual.getId());
@@ -674,5 +677,24 @@ public class GeraChamadoActivity extends AppCompatActivity {
 
         }
 
+    }
+
+    @Override
+    public boolean onCreateOptionsMenu(Menu menu) {
+        getMenuInflater().inflate(R.menu.menu_toolbar, menu);
+        return true;
+    }
+
+    @Override
+    public boolean onOptionsItemSelected(@NonNull MenuItem item) {
+        int id =item.getItemId();
+
+        if (id == R.id.edit){
+            Intent intent = new Intent(this, EditarChamadoActivity.class);
+            intent.putExtra("chamadoAtual", chamadoAtual);
+            startActivity(intent);
+            //Toast.makeText(this, "Teste", Toast.LENGTH_SHORT).show();
+        }
+        return true;
     }
 }

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    tools:context=".ui.chamado.GeraChamadoActivity">
+        <item
+            android:id="@+id/edit"
+            android:title="Edit"
+            android:icon="@drawable/ic_baseline_edit_24"
+            android:contentDescription="Edit"
+            app:showAsAction="ifRoom"
+            />
+</menu>

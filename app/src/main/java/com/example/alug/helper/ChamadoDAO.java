@@ -66,7 +66,6 @@ public class ChamadoDAO implements IChamadoDAO{
 
     @Override
     public Boolean atualizar(Chamado chamado) {
-
         ContentValues cv = new ContentValues();
         cv.put("nome", chamado.getNomeCliente());
         cv.put("endereco", chamado.getEndereco());
@@ -76,7 +75,6 @@ public class ChamadoDAO implements IChamadoDAO{
         cv.put("horaInicio", chamado.getHoraInicio());
         cv.put("horaFim", chamado.getHoraFim());
         cv.put("dataVencimento", chamado.getDataVencimento());
-        cv.put("valorTotal", chamado.getValorTotal());
         cv.put("numeroMonitores", chamado.getNumeroMonitores());
         cv.put("valorTransporte", chamado.getValorTransporte());
         cv.put("desconto", chamado.getDesconto());

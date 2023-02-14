@@ -29,13 +29,9 @@ private FragmentFirstBinding binding;
     public View onCreateView(LayoutInflater inflater, ViewGroup container, Bundle savedInstanceState) {
       binding = FragmentFirstBinding.inflate(inflater, container, false);
 
-
-
         binding.buttonFirst.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
-
-
                 Bundle bundle = new Bundle();
                 String textNomeCliente = binding.editTextNomeCliente.getText().toString();
                 String textEndereco = binding.editTextEndereco.getText().toString();
@@ -74,14 +70,11 @@ private FragmentFirstBinding binding;
             }
         });
 
-
       return binding.getRoot();
     }
 
     public void onViewCreated(@NonNull View view, Bundle savedInstanceState) {
         super.onViewCreated(view, savedInstanceState);
-
-
 
     }
 
