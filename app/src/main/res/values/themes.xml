@@ -1,6 +1,6 @@
 <resources xmlns:tools="http://schemas.android.com/tools">
     <!-- Base application theme. -->
-    <style name="Theme.Alug" parent="Theme.MaterialComponents.DayNight.NoActionBar">
+    <style name="Theme.Alug" parent="Theme.MaterialComponents.Light.NoActionBar">
         <!-- Primary brand color. -->
         <item name="colorPrimary">#4CAF50</item>
         <item name="colorPrimaryVariant">#3F51B5</item>
@@ -19,6 +19,7 @@
         <item name="windowActionBar">false</item>
         <item name="windowNoTitle">true</item>
     </style>
+
 
     <style name="Theme.Alug.AppBarOverlay" parent="ThemeOverlay.AppCompat.Dark.ActionBar" />
 

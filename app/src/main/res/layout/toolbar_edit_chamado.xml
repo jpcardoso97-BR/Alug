@@ -13,5 +13,6 @@
         android:background="?attr/colorPrimary"
         android:minHeight="?attr/actionBarSize"
         app:menu="@menu/menu_toolbar"
+        app:titleTextColor="@color/white"
         android:theme="?attr/actionBarTheme" />
 </androidx.coordinatorlayout.widget.CoordinatorLayout>

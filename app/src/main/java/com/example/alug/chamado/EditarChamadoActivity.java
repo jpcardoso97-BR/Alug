@@ -16,6 +16,8 @@ import com.example.alug.model.Chamado;
 import com.example.alug.ui.chamado.GeraChamadoActivity;
 import com.google.android.material.textfield.TextInputEditText;
 
+import java.text.DecimalFormat;
+
 public class EditarChamadoActivity extends AppCompatActivity {
 
     private Button buttonSalvar;
@@ -37,6 +39,8 @@ public class EditarChamadoActivity extends AppCompatActivity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_editar_chamado);
+
+        DecimalFormat format = new DecimalFormat("0.#");
 
         buttonSalvar = findViewById(R.id.btnSalvarChamado);
         textNome = findViewById(R.id.editTextNomeClienteE);
@@ -63,8 +67,8 @@ public class EditarChamadoActivity extends AppCompatActivity {
             textHoraFim.setText(chamadoAtual.getHoraFim());
             textDataVencimento.setText(chamadoAtual.getDataVencimento());
             textMonitores.setText(chamadoAtual.getNumeroMonitores());
-            textValorTransporte.setText(chamadoAtual.getValorTransporte().toString());
-            textDesconto.setText(chamadoAtual.getDesconto().toString());
+            textValorTransporte.setText(format.format(chamadoAtual.getValorTransporte()));
+            textDesconto.setText(format.format(chamadoAtual.getDesconto()));
         }
 
         buttonSalvar.setOnClickListener(new View.OnClickListener() {
@@ -83,11 +87,14 @@ public class EditarChamadoActivity extends AppCompatActivity {
                 String monitoresCliente = textMonitores.getText().toString();
                 String valorTransporteCliente = textValorTransporte.getText().toString();
                 String descontoCliente = textDesconto.getText().toString();
+                if (descontoCliente.isEmpty()){
+                    descontoCliente = "0";
+                }
 
                 if (chamadoAtual != null) {
                     if (!nomeCliente.isEmpty() && !enderecoCliente.isEmpty() && !telefoneCliente.isEmpty() && !complementoCliente.isEmpty() &&
                             !dataEventoCliente.isEmpty() && !horaInicialCliente.isEmpty() && !horaFinalCliente.isEmpty() && !dataVencimentoCliente.isEmpty() &&
-                            !monitoresCliente.isEmpty() && !valorTransporteCliente.isEmpty() && !descontoCliente.isEmpty()) {
+                            !monitoresCliente.isEmpty() && !valorTransporteCliente.isEmpty()) {
 
                         Chamado chamado = new Chamado();
                         chamado.setNomeCliente(nomeCliente);
@@ -107,7 +114,6 @@ public class EditarChamadoActivity extends AppCompatActivity {
                         if (chamadoDAO.atualizar(chamado)) {
                             finish();
                             Intent intent = new Intent(getApplicationContext(), MainActivity.class);
-                            //intent.putExtra("chamadoAtualizado", chamado);
                             startActivity(intent);
 
                             Toast.makeText(getApplicationContext(), "Sucesso ao atualizar chamado", Toast.LENGTH_SHORT).show();

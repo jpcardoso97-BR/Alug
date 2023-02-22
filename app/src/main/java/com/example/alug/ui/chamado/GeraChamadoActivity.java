@@ -1,6 +1,7 @@
 package com.example.alug.ui.chamado;
 
 import androidx.annotation.NonNull;
+import androidx.appcompat.app.AlertDialog;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.recyclerview.widget.DividerItemDecoration;
 import androidx.recyclerview.widget.LinearLayoutManager;
@@ -9,6 +10,7 @@ import androidx.recyclerview.widget.RecyclerView;
 import android.Manifest;
 import android.annotation.SuppressLint;
 import android.content.ActivityNotFoundException;
+import android.content.DialogInterface;
 import android.content.Intent;
 import android.graphics.Bitmap;
 import android.graphics.BitmapFactory;
@@ -21,6 +23,7 @@ import android.os.Bundle;
 import android.view.Menu;
 import android.view.MenuItem;
 import android.view.View;
+import android.widget.AdapterView;
 import android.widget.Button;
 import android.widget.TextView;
 import android.widget.Toast;
@@ -30,7 +33,10 @@ import com.example.alug.R;
 import com.example.alug.adapter.BrinquedoPDFAdapter;
 import com.example.alug.brinquedos.AdicionarBrinquedosActivity;
 import com.example.alug.chamado.EditarChamadoActivity;
+import com.example.alug.helper.ChamadoDAO;
+import com.example.alug.helperBrinquedo.RecyclerItemClickListener;
 import com.example.alug.helperItemChamado.ItemChamadoDAO;
+import com.example.alug.model.Brinquedo;
 import com.example.alug.model.Chamado;
 import com.example.alug.model.ItemChamado;
 
@@ -68,6 +74,7 @@ public class GeraChamadoActivity extends AppCompatActivity {
     private Bitmap bitmap, scaleBitmap;
     private Bitmap bitmap2, scaleBitmap2;
     private Toolbar toolbar;
+    Double valorTotalAtualizado = 0.0;
 
 
     @SuppressLint("MissingInflatedId")
@@ -101,7 +108,6 @@ public class GeraChamadoActivity extends AppCompatActivity {
         buttonGeraContrato = findViewById(R.id.btnGeraContrato);
 
         chamadoAtual = (Chamado) getIntent().getSerializableExtra("chamadoSelecionado");
-        //chamadoAtual = (Chamado) getIntent().getSerializableExtra("chamadoAtualizado");
 
         if (chamadoAtual != null){
             idChamado = Math.toIntExact(chamadoAtual.getId());
@@ -124,7 +130,7 @@ public class GeraChamadoActivity extends AppCompatActivity {
         scaleBitmap = Bitmap.createScaledBitmap(bitmap, 200, 200, false);
 
         bitmap2 = BitmapFactory.decodeResource(getResources(), R.drawable.imagemlogo2);
-        scaleBitmap2 = Bitmap.createScaledBitmap(bitmap2, 270, 150, false);
+        scaleBitmap2 = Bitmap.createScaledBitmap(bitmap2, 280, 140, false);
 
         //Permissão para ler e escrever na memoria
         String permissoes[] = new String[]{
@@ -148,6 +154,8 @@ public class GeraChamadoActivity extends AppCompatActivity {
                 geraContrato();
             }
         });
+
+        ItemClick();
     }
 
 
@@ -693,8 +701,65 @@ public class GeraChamadoActivity extends AppCompatActivity {
             Intent intent = new Intent(this, EditarChamadoActivity.class);
             intent.putExtra("chamadoAtual", chamadoAtual);
             startActivity(intent);
-            //Toast.makeText(this, "Teste", Toast.LENGTH_SHORT).show();
         }
         return true;
+    }
+
+    public void ItemClick(){
+        recyclerView.addOnItemTouchListener(new RecyclerItemClickListener(getApplicationContext(), recyclerView, new RecyclerItemClickListener.OnItemClickListener() {
+            @Override
+            public void onItemClick(View view, int position) {
+
+            }
+
+            @Override
+            public void onLongItemClick(View view, int position) {
+                brinquedoAtual = listaBrinquedoPDF.get(position);
+
+                AlertDialog.Builder dialog = new AlertDialog.Builder(GeraChamadoActivity.this);
+
+                dialog.setTitle("Confirmar exclusão");
+                dialog.setMessage("Deseja excluir:  " + brinquedoAtual.getNomeBrinquedo());
+
+                dialog.setPositiveButton("Sim", new DialogInterface.OnClickListener() {
+                    @Override
+                    public void onClick(DialogInterface dialogInterface, int i) {
+
+                        if(listaBrinquedoPDF.size() > 1) {
+                            ItemChamadoDAO itemChamadoDAO = new ItemChamadoDAO(getApplicationContext());
+                            ChamadoDAO chamadoDAO = new ChamadoDAO(getApplicationContext());
+                            if (itemChamadoDAO.deletarItem(brinquedoAtual)) {
+                                carregarBrinquedoPDF();
+
+                                for (int n = 0; listaBrinquedoPDF.size() > n; n++){
+                                    brinquedoAtual = listaBrinquedoPDF.get(n);
+                                    valorTotalAtualizado = valorTotalAtualizado + (brinquedoAtual.getPrecoBrinquedo() * brinquedoAtual.getQtdBrinquedo());
+                                }
+                                chamadoAtual.setValorTotal(valorTotalAtualizado);
+                                chamadoDAO.atualizar(chamadoAtual);
+                                DecimalFormat format = new DecimalFormat("0.#");
+                                valorTotal.setText(format.format(chamadoAtual.getValorTotal()));
+                                Toast.makeText(getApplicationContext(), "Sucesso ao excluir o brinquedo", Toast.LENGTH_SHORT).show();
+                            } else {
+                                Toast.makeText(getApplicationContext(), "Erro ao excluir o brinquedo", Toast.LENGTH_SHORT).show();
+                            }
+                        }else{
+                            Toast.makeText(GeraChamadoActivity.this, "O chamado precisa ter um brinquedo", Toast.LENGTH_SHORT).show();
+                        }
+                    }
+                });
+
+                dialog.setNegativeButton("Não", null);
+
+                //Exibir dialog
+                dialog.create();
+                dialog.show();
+            }
+
+            @Override
+            public void onItemClick(AdapterView<?> adapterView, View view, int i, long l) {
+
+            }
+        }));
     }
 }

@@ -61,6 +61,21 @@ public class ItemChamadoDAO implements IItemChamadoDAO{
     }
 
     @Override
+    public Boolean deletarItem(ItemChamado idtemchamado) {
+
+        try {
+            String [] args = {String.valueOf(idtemchamado.getIdItemChamado())};
+            escreveItemChamado.delete(DbHelper.TABELA_ITEM_CHAMADO, "id=?", args);
+            Log.e("INFO", "brinquedo removido com sucesso");
+        }catch (Exception e){
+            Log.e("INFO", "Erro ao remover brinquedo" + e.getMessage());
+            return false;
+        }
+
+        return true;
+    }
+
+    @Override
     public List<ItemChamado> listarItemChamado() {
 
         List<ItemChamado> itemChamados = new ArrayList<>();
@@ -106,11 +121,13 @@ public class ItemChamadoDAO implements IItemChamadoDAO{
             @SuppressLint("Range") String nomeBrinquedo = c.getString(c.getColumnIndex("nome"));
             @SuppressLint("Range") double precoBrinquedo = Double.parseDouble(c.getString(c.getColumnIndex("preco")));
             @SuppressLint("Range") int qtdBrinquedo = Integer.parseInt(c.getString(c.getColumnIndex("qtd")));
+            @SuppressLint("Range") int idItemChamado = Integer.parseInt(c.getString(c.getColumnIndex("id")));
 
 
             itemChamado.setNomeBrinquedo(nomeBrinquedo);
             itemChamado.setPrecoBrinquedo(precoBrinquedo);
             itemChamado.setQtdBrinquedo(qtdBrinquedo);
+            itemChamado.setIdItemChamado(idItemChamado);
 
             itemChamados.add(itemChamado);
         }

@@ -78,6 +78,7 @@ public class ChamadoDAO implements IChamadoDAO{
         cv.put("numeroMonitores", chamado.getNumeroMonitores());
         cv.put("valorTransporte", chamado.getValorTransporte());
         cv.put("desconto", chamado.getDesconto());
+        cv.put("valorTotal", chamado.getValorTotal());
 
         try {
             String [] args = {chamado.getId().toString()};
