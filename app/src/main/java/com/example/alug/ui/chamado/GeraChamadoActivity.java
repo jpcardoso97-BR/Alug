@@ -524,9 +524,9 @@ public class GeraChamadoActivity extends AppCompatActivity {
         int bordaY = 320;
 
         while (listaBrinquedoPDF.size() > n){
-            brinquedoAtual = listaBrinquedoPDF.get(n);
 
             if (n <= 3){
+                brinquedoAtual = listaBrinquedoPDF.get(n);
                 canvas.drawText(String.valueOf(brinquedoAtual.getNomeBrinquedo()), 75, y, corPreto);
                 canvas.drawText(String.valueOf(brinquedoAtual.getQtdBrinquedo()) + " - ", 55, y, corPreto);
                 y = y + 5;
@@ -542,7 +542,7 @@ public class GeraChamadoActivity extends AppCompatActivity {
                 n = n + 1;
             }
 
-            if (n > 3){
+            if (n > 3 && listaBrinquedoPDF.size() != 4){
                 brinquedoAtual = listaBrinquedoPDF.get(n);
                 canvas.drawText(String.valueOf(brinquedoAtual.getNomeBrinquedo()), 350, y2, corPreto);
                 canvas.drawText(String.valueOf(brinquedoAtual.getQtdBrinquedo()) + " - ", 330, y2, corPreto);
@@ -734,9 +734,11 @@ public class GeraChamadoActivity extends AppCompatActivity {
                                 for (int n = 0; listaBrinquedoPDF.size() > n; n++){
                                     brinquedoAtual = listaBrinquedoPDF.get(n);
                                     valorTotalAtualizado = valorTotalAtualizado + (brinquedoAtual.getPrecoBrinquedo() * brinquedoAtual.getQtdBrinquedo());
+
                                 }
                                 chamadoAtual.setValorTotal(valorTotalAtualizado);
                                 chamadoDAO.atualizar(chamadoAtual);
+                                valorTotalAtualizado = Double.valueOf(0 * 1);
                                 DecimalFormat format = new DecimalFormat("0.#");
                                 valorTotal.setText(format.format(chamadoAtual.getValorTotal()));
                                 Toast.makeText(getApplicationContext(), "Sucesso ao excluir o brinquedo", Toast.LENGTH_SHORT).show();

@@ -109,15 +109,14 @@ public class SecondFragment extends Fragment {
                         itemChamado.setQtdBrinquedo(quantidade);
 
 
-                        listaItemChamado.add(itemChamado);
-                        
-                        valorTotal = valorTotal + (itemChamado.getPrecoBrinquedo() * quantidade);
-                       /* valorTotal = Double.valueOf(valorTotal + textValorTransporte);
-                        if (textDesconto != null){
-                            valorTotal = Double.valueOf(valorTotal + textDesconto);
-                        }*/
+                        if (listaItemChamado.size() <= 7) {
+                            listaItemChamado.add(itemChamado);
+                            valorTotal = valorTotal + (itemChamado.getPrecoBrinquedo() * quantidade);
+                            Toast.makeText(getContext(), itemBrinquedo.getNomeBrinquedo() + " selecionado", Toast.LENGTH_SHORT).show();
 
-                      Toast.makeText(getContext(), itemBrinquedo.getNomeBrinquedo() + " selecionado", Toast.LENGTH_SHORT).show();
+                        }else{
+                            Toast.makeText(getContext(), "Limite máximo de brinquedos alcançado", Toast.LENGTH_SHORT).show();
+                        }
                   }
               });
 
