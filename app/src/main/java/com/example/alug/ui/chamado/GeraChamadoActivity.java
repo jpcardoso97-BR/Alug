@@ -403,7 +403,7 @@ public class GeraChamadoActivity extends AppCompatActivity {
 
         try{
             pdfDocument.writeTo(new FileOutputStream(filePath));
-            Toast.makeText(this,"PDF salvo em 'Downloads'", Toast.LENGTH_LONG).show();
+            Toast.makeText(this,"PDF salvo em 'Download'", Toast.LENGTH_LONG).show();
         } catch (IOException e) {
             e.printStackTrace();
             Toast.makeText(this,"Falha ao gerar o PDF", Toast.LENGTH_LONG).show();
@@ -662,11 +662,11 @@ public class GeraChamadoActivity extends AppCompatActivity {
         pdfDocument.finishPage(novaPagina2);
 
         //Selecionar diretorio para o PDF
-       @SuppressLint("SdCardPath") String targetPDF = "/sdcard/Download/" + "ID" +"("+ chamadoAtual.getId() +")"+ " - "+ chamadoAtual.getNomeCliente()+ "- Contrato.pdf";
+       @SuppressLint("SdCardPath") String targetPDF = "/storage/emulated/0/Download/" + "ID" +"("+ chamadoAtual.getId() +")"+ " - "+ chamadoAtual.getNomeCliente()+ "- Contrato.pdf";
         File filePath = new File(targetPDF);
         try{
             pdfDocument.writeTo(new FileOutputStream(filePath));
-            Toast.makeText(this,"PDF salvo em 'Downloads'", Toast.LENGTH_SHORT).show();
+            Toast.makeText(this,"PDF salvo em 'Download'", Toast.LENGTH_SHORT).show();
 
         } catch (IOException e) {
             e.printStackTrace();
