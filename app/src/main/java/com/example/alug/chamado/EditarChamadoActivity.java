@@ -87,6 +87,7 @@ public class EditarChamadoActivity extends AppCompatActivity {
                 String monitoresCliente = textMonitores.getText().toString();
                 String valorTransporteCliente = textValorTransporte.getText().toString();
                 String descontoCliente = textDesconto.getText().toString();
+                String valorTotal = chamadoAtual.getValorTotal().toString();
                 if (descontoCliente.isEmpty()){
                     descontoCliente = "0";
                 }
@@ -107,6 +108,7 @@ public class EditarChamadoActivity extends AppCompatActivity {
                         chamado.setDataVencimento(dataVencimentoCliente);
                         chamado.setNumeroMonitores(monitoresCliente);
                         chamado.setValorTransporte(Double.valueOf(valorTransporteCliente));
+                        chamado.setValorTotal(Double.valueOf(valorTotal));
                         chamado.setDesconto(Double.valueOf(descontoCliente));
                         chamado.setId(chamadoAtual.getId());
 
@@ -120,6 +122,8 @@ public class EditarChamadoActivity extends AppCompatActivity {
                         } else {
                             Toast.makeText(getApplicationContext(), "Erro ao atualizar chamado", Toast.LENGTH_SHORT).show();
                         }
+                    }else{
+                        Toast.makeText(EditarChamadoActivity.this, "Preencha todos os campos obrigatórios ", Toast.LENGTH_SHORT).show();
                     }
                 }
             }
