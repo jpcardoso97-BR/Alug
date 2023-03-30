@@ -20,18 +20,23 @@ import android.graphics.Paint;
 import android.graphics.pdf.PdfDocument;
 import android.net.Uri;
 import android.os.Bundle;
+import android.text.InputType;
 import android.view.Menu;
 import android.view.MenuItem;
 import android.view.View;
 import android.widget.AdapterView;
 import android.widget.Button;
+import android.widget.EditText;
 import android.widget.TextView;
 import android.widget.Toast;
+import android.window.SplashScreen;
+
 import androidx.appcompat.widget.Toolbar;
 
 import com.example.alug.R;
 import com.example.alug.adapter.BrinquedoPDFAdapter;
 import com.example.alug.brinquedos.AdicionarBrinquedosActivity;
+import com.example.alug.chamado.AddBrinquedosChamadoActivity;
 import com.example.alug.chamado.EditarChamadoActivity;
 import com.example.alug.helper.ChamadoDAO;
 import com.example.alug.helperBrinquedo.RecyclerItemClickListener;
@@ -43,6 +48,7 @@ import com.example.alug.model.ItemChamado;
 import java.io.File;
 import java.io.FileOutputStream;
 import java.io.IOException;
+import java.io.Serializable;
 import java.text.DecimalFormat;
 import java.text.SimpleDateFormat;
 import java.util.ArrayList;
@@ -151,7 +157,32 @@ public class GeraChamadoActivity extends AppCompatActivity {
         buttonGeraContrato.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
-                geraContrato();
+                AlertDialog.Builder builder = new AlertDialog.Builder(GeraChamadoActivity.this);
+                builder.setTitle("Valor de entrada");
+                builder.setMessage("Digite o valor");
+
+                EditText valorEntrada = new EditText(GeraChamadoActivity.this);
+                valorEntrada.setInputType(InputType.TYPE_CLASS_NUMBER);
+
+                builder.setView(valorEntrada);
+
+               builder.setPositiveButton("Confirmar", new DialogInterface.OnClickListener() {
+                   @Override
+                   public void onClick(DialogInterface dialogInterface, int i) {
+                        double valorE = Double.parseDouble(valorEntrada.getText().toString());
+                        geraContrato(valorE);
+                   }
+               });
+
+               builder.setNegativeButton("Cancelar", new DialogInterface.OnClickListener() {
+                   @Override
+                   public void onClick(DialogInterface dialogInterface, int i) {
+
+                   }
+               });
+
+                AlertDialog dialog = builder.create();
+                builder.show();
             }
         });
 
@@ -422,7 +453,7 @@ public class GeraChamadoActivity extends AppCompatActivity {
         }
     }
 
-    public void geraContrato(){
+    public void geraContrato(double valorEntrada){
 
         //Criar documento para gerar PDF
         PdfDocument pdfDocument = new PdfDocument();
@@ -564,14 +595,53 @@ public class GeraChamadoActivity extends AppCompatActivity {
         canvas.drawText("brinquedo(s) locado(s) bem como danos físicos a quaisquer usuários do(s) mesmo(s). (verCláusula 9ª)", 20, 505, dadosBrink);
 
         canvas.drawText("VALOR DO ALUGUEL:", 20, 525, tituloEvento);
-        canvas.drawText("Cláusula2ª. O LOCATÁRIO pagará pelo aluguel do objeto o Valor Total R$ 700,00", 20, 540, dadosBrink);
-        canvas.drawText("Cláusula3ª.O aluguel deverá ser pago 50% no ato do contrato. Valor da 1° entrada R$ 400,00, foi realizado com transferência,", 20, 550, dadosBrink);
-        canvas.drawText("PIX ou cartão no dia 5/1/2023", 20, 560, dadosBrink);
-        canvas.drawText("e o saldo restante no momento da instalação dos brinquedos (R$ 300) no local onde será", 155, 560, dadosBrinkVermelho);
+        canvas.drawText("Cláusula2ª. O LOCATÁRIO pagará pelo aluguel do objeto o Valor Total R$ ", 20, 540, dadosBrink);
+        DecimalFormat format = new DecimalFormat("0.#");
+
+        double transporte = 0;
+        double desconto = 0;
+        double valorLocação = 0;
+
+        transporte = chamadoAtual.getValorTransporte();
+        desconto = chamadoAtual.getDesconto();
+
+        double somaTotal = 0;
+
+        while (listaBrinquedoPDF.size() > n){
+            brinquedoAtual = listaBrinquedoPDF.get(n);
+            somaTotal = somaTotal + (brinquedoAtual.getPrecoBrinquedo() * brinquedoAtual.getQtdBrinquedo());
+            n = n + 1;
+        }
+        valorLocação = (transporte + chamadoAtual.getValorTotal()) - desconto;
+
+        canvas.drawText((format.format(valorLocação)), 337, 540, dadosBrink);
+        canvas.drawText("Cláusula3ª.O aluguel deverá ser pago 50% no ato do contrato. Valor da 1° entrada R$ ", 20, 550, dadosBrink);
+        canvas.drawText((format.format(valorEntrada)), 388, 550, dadosBrink);
+        canvas.drawText(", foi realizado com transferência,", 410, 550, dadosBrink);
+        canvas.drawText("PIX ou cartão no dia  ", 20, 560, dadosBrink);
+
+        //recuperar data atual
+        SimpleDateFormat formataData = new SimpleDateFormat("dd/MM/yyyy");
+        Date data = new Date();
+        String dataFormatada = formataData.format(data);
+
+        canvas.drawText(dataFormatada, 110, 560, dadosBrink);
+
+
+        canvas.drawText("e o saldo restante no momento da instalação dos brinquedos (R$ ", 170, 560, dadosBrinkVermelho);
+
+        //Calculo valor do pagamento de entrada no local
+        double valorLocal;
+        valorLocal = valorLocação - valorEntrada;
+        canvas.drawText(format.format(valorLocal), 453, 560, dadosBrinkVermelho);
+
+        canvas.drawText(") no local onde será", 475, 560, dadosBrinkVermelho);
+
         canvas.drawText("realizado o evento.", 20, 570, dadosBrinkVermelho);
 
         canvas.drawText("Nome: Michel W Monteiro Rabelo", 20, 590, titulo1);
         canvas.drawText("PIX:", 20, 605, titulo1);
+
         canvas.drawText("- 31988202272 (CPF)", 20, 620, titulo1);
         canvas.drawText("- 25.331.843/0001-00 ( CNPJ)", 20, 635, titulo1);
         canvas.drawText("- (91)98132-8797 (CEL)", 20, 650, titulo1);
@@ -632,11 +702,6 @@ public class GeraChamadoActivity extends AppCompatActivity {
         canvas.drawText("Por estarem assim justos e contratados, firmam o presente instrumento, em duas vias de igual teor, juntamente com", 20, 380, dadosBrink);
         canvas.drawText("2(duas) testemunhas", 20, 390, dadosBrink);
 
-
-        //recuperar data atual
-        SimpleDateFormat formataData = new SimpleDateFormat("dd/MM/yyyy");
-        Date data = new Date();
-        String dataFormatada = formataData.format(data);
 
         canvas.drawText("Belém-PA, " + dataFormatada, 20, 700, dadosBrink);
         canvas.drawText("Michel W.Monteiro Rabelo", 20, 730, dadosBrink);
@@ -702,6 +767,16 @@ public class GeraChamadoActivity extends AppCompatActivity {
             intent.putExtra("chamadoAtual", chamadoAtual);
             startActivity(intent);
         }
+
+        if (id == R.id.addbrinquedos){
+            Intent intent = new Intent(this, AddBrinquedosChamadoActivity.class);
+            int numeroBrinquedos = listaBrinquedoPDF.size();
+            intent.putExtra("ListaBrinquedo", String.valueOf(numeroBrinquedos));
+            intent.putExtra("idChamado", String.valueOf(chamadoAtual.getId()));
+            intent.putExtra("valorTotal", chamadoAtual.getValorTotal());
+            startActivity(intent);
+        }
+
         return true;
     }
 

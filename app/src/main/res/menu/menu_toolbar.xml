@@ -5,9 +5,14 @@
     tools:context=".ui.chamado.GeraChamadoActivity">
         <item
             android:id="@+id/edit"
-            android:title="Edit"
+            android:title="Editar dados usuário"
             android:icon="@drawable/ic_baseline_edit_24"
             android:contentDescription="Edit"
-            app:showAsAction="ifRoom"
+            />
+
+        <item
+            android:id="@+id/addbrinquedos"
+            android:title="Adicionar Brinquedos"
+            android:contentDescription="AddBrinquedos"
             />
 </menu>

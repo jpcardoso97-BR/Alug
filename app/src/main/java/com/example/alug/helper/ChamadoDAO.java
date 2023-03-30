@@ -91,6 +91,22 @@ public class ChamadoDAO implements IChamadoDAO{
         return true;
     }
 
+    @Override
+    public Boolean atualizarValorTotal(Chamado chamado) {
+        ContentValues cv = new ContentValues();
+        cv.put("valorTotal", chamado.getValorTotal());
+        
+        try{
+            String [] args = {chamado.getId().toString()};
+            escreve.update(DbHelper.TABELA_CHAMADOS, cv, "id=?", args);
+            Log.e("INFO", "valor total atualizado com sucesso");
+        }catch (Exception e){
+            Log.e("INFO", "Erro ao atualizar valor Total" + e.getMessage());
+        }
+
+        return null;
+    }
+
     @SuppressLint("Range")
     public int getIDChamado(){
 

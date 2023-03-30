@@ -43,7 +43,6 @@ public class BrinquedoAdapter extends RecyclerView.Adapter<BrinquedoAdapter.MyVi
     }
 
     public class MyViewHolder extends RecyclerView.ViewHolder{
-
         TextView nomeBrinquedo;
         TextView valorBrinquedo;
 

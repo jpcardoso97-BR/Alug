@@ -8,5 +8,6 @@ public interface IChamadoDAO {
     public Boolean salvar(Chamado chamado);
     public Boolean deletar(Chamado chamado);
     public Boolean atualizar(Chamado chamado);
+    public Boolean atualizarValorTotal(Chamado valor);
     public List<Chamado> listar();
 }
