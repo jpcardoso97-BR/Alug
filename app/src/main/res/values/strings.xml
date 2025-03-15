@@ -21,7 +21,7 @@
     <string name="hello_second_fragment">Hello second fragment. Arg: %1$s</string>
 
     <string-array name="dados_spinner">
-        <item>Nome crescente</item>
-        <item>Nome descrescente</item>
+        <item>Data crescente</item>
+        <item>Data descrescente</item>
     </string-array>
 </resources>

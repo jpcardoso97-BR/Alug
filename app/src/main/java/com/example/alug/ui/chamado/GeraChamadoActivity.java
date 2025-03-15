@@ -132,10 +132,10 @@ public class GeraChamadoActivity extends AppCompatActivity {
             carregarBrinquedoPDF();
         }
 
-        bitmap = BitmapFactory.decodeResource(getResources(), R.drawable.imagemlogo);
+        bitmap = BitmapFactory.decodeResource(getResources(), R.drawable.imagemlogo3);
         scaleBitmap = Bitmap.createScaledBitmap(bitmap, 200, 200, false);
 
-        bitmap2 = BitmapFactory.decodeResource(getResources(), R.drawable.imagemlogo2);
+        bitmap2 = BitmapFactory.decodeResource(getResources(), R.drawable.imagemlogo4);
         scaleBitmap2 = Bitmap.createScaledBitmap(bitmap2, 280, 140, false);
 
         //Permissão para ler e escrever na memoria
@@ -299,18 +299,21 @@ public class GeraChamadoActivity extends AppCompatActivity {
         canvas.drawText("ENDEREÇO: " + chamadoAtual.getEndereco(), 25, 365, tituloEvento);
         canvas.drawLine(20, 375, 575, 375, corPreto);
 
-        canvas.drawText("DESCRIÇÃO", 100, 397, tituloEvento);
-        canvas.drawLine(250, 375, 250, 413, corPreto);
-        canvas.drawText("QTD", 270, 397, tituloEvento);
-        canvas.drawLine(320, 375, 320, 413, corPreto);
-        canvas.drawText("VALOR R$", 350, 397, tituloEvento);
-        canvas.drawLine(445, 375, 445, 413, corPreto);
-        canvas.drawText("V.TOTAL R$", 475, 397, tituloEvento);
-        canvas.drawLine(20, 413, 575, 413, corPreto);
+        canvas.drawText("COMPLEMENTO: " + chamadoAtual.getComplemento(), 25, 395, tituloEvento);
+        canvas.drawLine(20, 405, 575, 405, corPreto);
+
+        canvas.drawText("DESCRIÇÃO", 100, 423, tituloEvento);
+        canvas.drawLine(250, 405, 250, 433, corPreto);
+        canvas.drawText("QTD", 270, 423, tituloEvento);
+        canvas.drawLine(320, 405, 320, 433, corPreto);
+        canvas.drawText("VALOR R$", 350, 423, tituloEvento);
+        canvas.drawLine(445, 405, 445, 433, corPreto);
+        canvas.drawText("V.TOTAL R$", 475, 423, tituloEvento);
+        canvas.drawLine(20, 433, 575, 433, corPreto);
 
         //Lista de brinquedos
         int n = 0;
-        int y = 430;
+        int y = 450;
         double resultado;
         double somaTotal = 0;
 
@@ -682,25 +685,27 @@ public class GeraChamadoActivity extends AppCompatActivity {
         canvas.drawText("de tolerância máxima. Por exemplo, entre 30 e 60 minutos.", 20, 160, dadosBrink);
 
         canvas.drawText("DA ISENÇÃO SOBRE OS DANOS SOFRIDOS:", 20, 180, tituloEvento);
-        canvas.drawText("Cláusula7ª. O LOCADOR se exime de qualquer responsabilidade sobre acidentes sofridos dentro dos brinquedos, não havendo", 20, 200, dadosBrink);
-        canvas.drawText("obrigação deste em reparar qualquer dano físico ou material sofrido durante o uso dos objetos. O LOCADOR por motivos de", 20, 210, dadosBrink);
+        canvas.drawText("Cláusula7ª.  LOOCADOR se exime de qualquer responsabilidade sobre acidentes sofridos dentro dos brinquedos, não havendo", 20, 200, dadosBrink);
+        canvas.drawText("obrigação deste em reparar qualquer dano físico ou material sofrido durante o uso dos objetos. O LOCATÁRIO por motivos de", 20, 210, dadosBrink);
         canvas.drawText("segurança deverá obrigatoriamente receber e concordar com procedimentos de segurança relativos ao brinquedo contratado e", 20, 220, dadosBrink);
         canvas.drawText("utilizar os produtos locados de⁷forma adequada e tomando os cuidados normais necessários à boa conservação dos mesmos.", 20, 230, dadosBrink);
         canvas.drawText("8ª O LOCATÁRIO assume a responsabilidade de encontrar um local adequado e não íngremeparao(s)brinquedo(s) locado(s).", 20, 240, dadosBrink);
-        canvas.drawText("Cláusula9ª Caso seja locado sem monitor O LOCATÁRIO deverá verificar o estado do produto no ato da entrega e da devolução,", 20, 250, dadosBrink);
-        canvas.drawText("com assinatura do protocolo de recebimento e reportar qualquer problema identificado na hora do recebimento.", 20, 260, dadosBrink);
-        canvas.drawText("O LOCATÁRIO assume total responsabilidade pelos danos ocorridos no período em que o(s) produto(s) estiver(em) em seu poder,", 20, 270, dadosBrink);
-        canvas.drawText("comprometendo-se a repor o(s) mesmo(s),se ouver: Perda ou inutilização parcial ou total do produto que prejudique o uso. Na", 20, 280, dadosBrink);
-        canvas.drawText("falta do pagamento ou substituição do produto, fica desde já a Brink pai d’égua autorizada a realizar a devida cobrança ao", 20, 290, dadosBrink);
-        canvas.drawText("LOCATÁRIO, bem como tomar todas as medidas judiciais cabíveis, independente de notificação judicial ou extrajudicial, onde o", 20, 300, dadosBrink);
-        canvas.drawText("LOCATÁRIO arcará com todas as despesas judiciais,extrajudiciais, custas, honorários advcatícios e honorários de sucumbências.", 20, 310, dadosBrink);
+        canvas.drawText("Sendo necessário em brinquedos de madeira ou de bolinhas locais cobertos para que não sejam molhados e não danifiquem", 20, 250, dadosBrink);
+        canvas.drawText("como por exemplo a casinha de bolinha ou mesas de jogos e outros.", 20, 260, dadosBrink);
+        canvas.drawText("Cláusula9ª Caso seja locado sem monitor O LOCATÁRIO deverá verificar o estado do produto no ato da entrega e da devolução,", 20, 270, dadosBrink);
+        canvas.drawText("com assinatura do protocolo de recebimento e reportar qualquer problema identificado na hora do recebimento.", 20, 280, dadosBrink);
+        canvas.drawText("O LOCATÁRIO assume total responsabilidade pelos danos ocorridos no período em que o(s) produto(s) estiver(em) em seu poder,", 20, 290, dadosBrink);
+        canvas.drawText("comprometendo-se a repor o(s) mesmo(s),se ouver: Perda ou inutilização parcial ou total do produto que prejudique o uso. Na", 20, 300, dadosBrink);
+        canvas.drawText("falta do pagamento ou substituição do produto, fica desde já a Brink pai d’égua autorizada a realizar a devida cobrança ao", 20, 310, dadosBrink);
+        canvas.drawText("LOCATÁRIO, bem como tomar todas as medidas judiciais cabíveis, independente de notificação judicial ou extrajudicial, onde o", 20, 320, dadosBrink);
+        canvas.drawText("LOCATÁRIO arcará com todas as despesas judiciais,extrajudiciais, custas, honorários advcatícios e honorários de sucumbências.", 20, 330, dadosBrink);
 
-        canvas.drawText("DA RESCISÃO:", 20, 330, tituloEvento);
-        canvas.drawText("Clausula10ª O descumprimento de qualquer das cláusulas por parte das contratantes ensejará a rescisão deste instrumento e o", 20, 350, dadosBrink);
-        canvas.drawText("devido pagamento de multa, pela parte inadimplente no valor de 50%(CINQUENTAPOR CENTO) do contrato", 20, 360, dadosBrink);
+        canvas.drawText("DA RESCISÃO:", 20, 350, tituloEvento);
+        canvas.drawText("Clausula10ª O descumprimento de qualquer das cláusulas por parte das contratantes ensejará a rescisão deste instrumento e o", 20, 370, dadosBrink);
+        canvas.drawText("devido pagamento de multa, pela parte inadimplente no valor de 50%(CINQUENTAPOR CENTO) do contrato", 20, 380, dadosBrink);
 
-        canvas.drawText("Por estarem assim justos e contratados, firmam o presente instrumento, em duas vias de igual teor, juntamente com", 20, 380, dadosBrink);
-        canvas.drawText("2(duas) testemunhas", 20, 390, dadosBrink);
+        canvas.drawText("Por estarem assim justos e contratados, firmam o presente instrumento, em duas vias de igual teor, juntamente com", 20, 390, dadosBrink);
+        canvas.drawText("2(duas) testemunhas", 20, 400, dadosBrink);
 
 
         canvas.drawText("Belém-PA, " + dataFormatada, 20, 700, dadosBrink);

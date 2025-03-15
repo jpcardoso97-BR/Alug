@@ -23,6 +23,7 @@ public class ChamadoDAO implements IChamadoDAO{
         le = db.getReadableDatabase();
     }
 
+
     @Override
     public Boolean salvar(Chamado chamado) {
         ContentValues cv = new ContentValues();
@@ -126,8 +127,14 @@ public class ChamadoDAO implements IChamadoDAO{
 
         List<Chamado> chamados = new ArrayList<>();
 
-        String sql  = "SELECT * FROM " + DbHelper.TABELA_CHAMADOS + " ;";
-        Cursor c = le.rawQuery(sql, null);
+        StringBuilder sqlOrdem = new StringBuilder();
+        sqlOrdem.append("SELECT * FROM ");
+        sqlOrdem.append(DbHelper.TABELA_CHAMADOS);
+        sqlOrdem.append(" ORDER BY ");
+        sqlOrdem.append("id DESC");
+
+        String sql  = "SELECT * FROM " + DbHelper.TABELA_CHAMADOS + ";";
+        Cursor c = le.rawQuery(String.valueOf(sqlOrdem), null);
 
         while (c.moveToNext()) {
             Chamado chamado = new Chamado();

@@ -12,6 +12,7 @@ import android.view.View;
 import android.view.ViewGroup;
 import android.widget.AdapterView;
 import android.widget.LinearLayout;
+import android.widget.Spinner;
 import android.widget.Toast;
 
 import com.example.alug.R;
@@ -42,6 +43,7 @@ public class ChamadoFragment extends Fragment {
     private List<Chamado> listaChamado = new ArrayList<>();
     private List<ItemChamado> listaItemChamado = new ArrayList<>();
     private ChamadoAdapter chamadoAdapter;
+
     private Chamado chamadoSelecionado;
     private ItemChamado itemChamadoSelecionado;
 
@@ -104,6 +106,7 @@ public class ChamadoFragment extends Fragment {
                 dialog.show();
             }
         }));
+
 
 
        return root;

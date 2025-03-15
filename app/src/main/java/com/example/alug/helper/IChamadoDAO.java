@@ -10,4 +10,6 @@ public interface IChamadoDAO {
     public Boolean atualizar(Chamado chamado);
     public Boolean atualizarValorTotal(Chamado valor);
     public List<Chamado> listar();
+
+
 }
